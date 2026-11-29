@@ -65,9 +65,9 @@ export default function ResumeViewer({ isOpen, onClose }) {
           >
             {/* Header bar */}
             <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--glass-border)] bg-[var(--glass-bg)] flex-shrink-0">
-              <div className="flex items-center gap-2 text-[var(--text-primary)]">
-                <HiEye size={16} className="text-cyan-400" />
-                <span className="text-xs md:text-sm font-bold uppercase tracking-wider">Resume — View Only</span>
+              <div className="flex items-center gap-2 text-[var(--fg)]">
+                <HiEye size={16} />
+                <span className="text-xs md:text-sm font-mono font-bold uppercase tracking-wider">Resume — View Only</span>
               </div>
               <button
                 onClick={onClose}

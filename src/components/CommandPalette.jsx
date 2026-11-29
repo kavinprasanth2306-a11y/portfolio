@@ -1,43 +1,58 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiSearch, HiMoon, HiSun, HiMail, HiCode, HiAcademicCap, HiShieldCheck, HiHome, HiUser, HiCollection, HiBadgeCheck, HiBriefcase, HiChat, HiExternalLink, HiClipboardCopy } from 'react-icons/hi'
+import {
+  HiSearch,
+  HiMoon,
+  HiCode,
+  HiHome,
+  HiUser,
+  HiCollection,
+  HiBriefcase,
+  HiChat,
+  HiExternalLink,
+  HiClipboardCopy,
+  HiCursorClick,
+} from 'react-icons/hi'
 import { FaGithub, FaLinkedinIn, FaTerminal } from 'react-icons/fa'
 
 const ACTIONS = [
-  // Navigation
-  { id: 'home', label: 'Go to Home', icon: HiHome, section: 0, category: 'Navigation' },
-  { id: 'about', label: 'Go to About', icon: HiUser, section: 1, category: 'Navigation' },
-  { id: 'skills', label: 'Go to Skills', icon: HiCode, section: 2, category: 'Navigation' },
-  { id: 'certs', label: 'Go to Certifications', icon: HiBadgeCheck, section: 3, category: 'Navigation' },
-  { id: 'journey', label: 'Go to Journey', icon: HiBriefcase, section: 4, category: 'Navigation' },
-  { id: 'projects', label: 'Go to Projects', icon: HiCollection, section: 5, category: 'Navigation' },
-  { id: 'contact', label: 'Go to Contact', icon: HiChat, section: 6, category: 'Navigation' },
+  { id: 'home', label: 'Go to Top / Index', icon: HiHome, target: '#top', category: 'Navigation' },
+  { id: 'about', label: 'Go to Story', icon: HiUser, target: '#about', category: 'Navigation' },
+  { id: 'projects', label: 'Go to Selected Work', icon: HiCollection, target: '#projects', category: 'Navigation' },
+  { id: 'skills', label: 'Go to Arsenal', icon: HiCode, target: '#skills', category: 'Navigation' },
+  { id: 'journey', label: 'Go to Journey & Certs', icon: HiBriefcase, target: '#experience', category: 'Navigation' },
+  { id: 'contact', label: 'Go to Contact', icon: HiChat, target: '#contact', category: 'Navigation' },
 
-  // Actions
   { id: 'copy-email', label: 'Copy Email Address', icon: HiClipboardCopy, action: 'copy-email', category: 'Actions' },
-  { id: 'toggle-theme', label: 'Toggle Dark/Light Mode', icon: HiMoon, action: 'toggle-theme', category: 'Actions' },
-  { id: 'terminal', label: 'Open Terminal Mode', icon: FaTerminal, action: 'terminal', category: 'Actions' },
+  { id: 'toggle-theme', label: 'Invert Black / White Theme', icon: HiMoon, action: 'toggle-theme', category: 'Actions' },
+  { id: 'toggle-cursor', label: 'Toggle Funny / Minimal Cursor', icon: HiCursorClick, action: 'toggle-cursor', category: 'Actions' },
+  { id: 'terminal', label: 'Open Terminal CLI', icon: FaTerminal, action: 'terminal', category: 'Actions' },
 
-  // Links
   { id: 'github', label: 'Open GitHub', icon: FaGithub, url: 'https://github.com/kavinprasanth2306-a11y', category: 'Links' },
   { id: 'linkedin', label: 'Open LinkedIn', icon: FaLinkedinIn, url: 'https://linkedin.com/in/Kavinprasanthkm', category: 'Links' },
   { id: 'wazabi', label: 'Open Wazabi.in', icon: HiExternalLink, url: 'https://wazabi.in', category: 'Links' },
 ]
 
-export default function CommandPalette({ isOpen, onClose, setActiveIndex, toggleTheme, theme, onOpenTerminal }) {
+export default function CommandPalette({
+  isOpen,
+  onClose,
+  toggleTheme,
+  toggleCursorMode,
+  onOpenTerminal,
+}) {
   const [query, setQuery] = useState('')
   const [selectedIdx, setSelectedIdx] = useState(0)
   const inputRef = useRef(null)
   const listRef = useRef(null)
 
   const filtered = query
-    ? ACTIONS.filter(a => a.label.toLowerCase().includes(query.toLowerCase()))
+    ? ACTIONS.filter((a) => a.label.toLowerCase().includes(query.toLowerCase()))
     : ACTIONS
 
-  // Reset selection when query changes
-  useEffect(() => { setSelectedIdx(0) }, [query])
+  useEffect(() => {
+    setSelectedIdx(0)
+  }, [query])
 
-  // Focus input on open
   useEffect(() => {
     if (isOpen) {
       setQuery('')
@@ -46,16 +61,15 @@ export default function CommandPalette({ isOpen, onClose, setActiveIndex, toggle
     }
   }, [isOpen])
 
-  // Keyboard navigation
   useEffect(() => {
     if (!isOpen) return
     const handleKey = (e) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault()
-        setSelectedIdx(prev => Math.min(prev + 1, filtered.length - 1))
+        setSelectedIdx((prev) => Math.min(prev + 1, filtered.length - 1))
       } else if (e.key === 'ArrowUp') {
         e.preventDefault()
-        setSelectedIdx(prev => Math.max(prev - 1, 0))
+        setSelectedIdx((prev) => Math.max(prev - 1, 0))
       } else if (e.key === 'Enter' && filtered[selectedIdx]) {
         executeAction(filtered[selectedIdx])
       }
@@ -64,22 +78,17 @@ export default function CommandPalette({ isOpen, onClose, setActiveIndex, toggle
     return () => window.removeEventListener('keydown', handleKey)
   }, [isOpen, selectedIdx, filtered])
 
-  // Scroll selected item into view
-  useEffect(() => {
-    if (listRef.current) {
-      const el = listRef.current.children[selectedIdx]
-      if (el) el.scrollIntoView({ block: 'nearest' })
-    }
-  }, [selectedIdx])
-
   const executeAction = (action) => {
     onClose()
-    if (action.section !== undefined) {
-      setActiveIndex(action.section)
+    if (action.target) {
+      if (action.target === '#top') window.scrollTo({ top: 0, behavior: 'smooth' })
+      else document.querySelector(action.target)?.scrollIntoView({ behavior: 'smooth' })
     } else if (action.action === 'copy-email') {
-      navigator.clipboard.writeText('kavinprasanth2306@gmail.com')
+      navigator.clipboard?.writeText('kavinprasanth2306@gmail.com')
     } else if (action.action === 'toggle-theme') {
-      toggleTheme()
+      toggleTheme?.()
+    } else if (action.action === 'toggle-cursor') {
+      toggleCursorMode?.()
     } else if (action.action === 'terminal') {
       onOpenTerminal?.()
     } else if (action.url) {
@@ -87,95 +96,73 @@ export default function CommandPalette({ isOpen, onClose, setActiveIndex, toggle
     }
   }
 
-  // Group by category
-  const grouped = {}
-  filtered.forEach(a => {
-    if (!grouped[a.category]) grouped[a.category] = []
-    grouped[a.category].push(a)
-  })
-
   return (
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm"
             onClick={onClose}
           />
-
-          {/* Palette */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
+            initial={{ opacity: 0, scale: 0.96, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-            className="fixed top-[15%] left-1/2 -translate-x-1/2 z-[101] w-[90vw] max-w-xl rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-primary)] shadow-2xl overflow-hidden"
+            exit={{ opacity: 0, scale: 0.96, y: -12 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed top-20 left-1/2 -translate-x-1/2 z-[101] w-[92vw] max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--fg)] shadow-2xl overflow-hidden"
           >
-            {/* Search input */}
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-[var(--glass-border)]">
-              <HiSearch className="text-[var(--text-secondary)] flex-shrink-0" size={18} />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)]">
+              <HiSearch className="text-[var(--fg-muted)]" size={16} />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a command or search..."
-                className="flex-1 bg-transparent text-[var(--text-primary)] text-sm placeholder:text-[var(--text-secondary)]/50 focus:outline-none"
+                placeholder="Type a command or jump to section..."
+                className="flex-1 bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--fg-faint)] focus:outline-none font-mono"
               />
-              <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 rounded border border-[var(--glass-border)] text-[9px] text-[var(--text-secondary)] font-mono">
+              <kbd className="font-mono text-[10px] px-2 py-0.5 rounded border border-[var(--border)] text-[var(--fg-muted)]">
                 ESC
               </kbd>
             </div>
 
-            {/* Results */}
-            <div ref={listRef} className="max-h-[50vh] overflow-y-auto py-2">
-              {filtered.length === 0 && (
-                <p className="text-center text-sm text-[var(--text-secondary)] py-8">No results found</p>
-              )}
-              {Object.entries(grouped).map(([category, items]) => (
-                <div key={category}>
-                  <p className="px-4 py-1.5 text-[9px] font-bold uppercase tracking-[3px] text-[var(--text-secondary)]/50">
-                    {category}
-                  </p>
-                  {items.map((action) => {
-                    const globalIdx = filtered.indexOf(action)
-                    const Icon = action.icon
-                    return (
-                      <button
-                        key={action.id}
-                        onClick={() => executeAction(action)}
-                        onMouseEnter={() => setSelectedIdx(globalIdx)}
-                        className={`w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors ${
-                          globalIdx === selectedIdx
-                            ? 'bg-cyan-500/10 text-cyan-400'
-                            : 'text-[var(--text-primary)] hover:bg-[var(--glass-bg)]'
+            <div ref={listRef} className="max-h-80 overflow-y-auto p-2 space-y-1">
+              {filtered.length === 0 ? (
+                <p className="py-8 text-center font-mono text-xs text-[var(--fg-muted)]">
+                  No matching commands.
+                </p>
+              ) : (
+                filtered.map((item, idx) => {
+                  const Icon = item.icon
+                  const isSelected = idx === selectedIdx
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => executeAction(item)}
+                      onMouseEnter={() => setSelectedIdx(idx)}
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-colors ${
+                        isSelected
+                          ? 'bg-[var(--inv-bg)] text-[var(--inv-fg)]'
+                          : 'text-[var(--fg)] hover:bg-[var(--bg-elevated)]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <Icon size={15} className={isSelected ? 'opacity-100' : 'opacity-60'} />
+                        <span className="text-xs font-medium">{item.label}</span>
+                      </div>
+                      <span
+                        className={`font-mono text-[9px] uppercase tracking-widest ${
+                          isSelected ? 'opacity-70' : 'text-[var(--fg-muted)]'
                         }`}
                       >
-                        <Icon size={16} className="flex-shrink-0 opacity-60" />
-                        <span className="text-sm font-medium">{action.label}</span>
-                        {action.action === 'toggle-theme' && (
-                          <span className="ml-auto text-[10px] text-[var(--text-secondary)]">
-                            Currently: {theme}
-                          </span>
-                        )}
-                      </button>
-                    )
-                  })}
-                </div>
-              ))}
-            </div>
-
-            {/* Footer */}
-            <div className="flex items-center justify-between px-4 py-2 border-t border-[var(--glass-border)] bg-[var(--glass-bg)]/50">
-              <span className="text-[9px] text-[var(--text-secondary)]">
-                ↑↓ Navigate · ↵ Select · ESC Close
-              </span>
-              <span className="text-[9px] text-[var(--text-secondary)]">
-                ⌘K to toggle
-              </span>
+                        {item.category}
+                      </span>
+                    </button>
+                  )
+                })
+              )}
             </div>
           </motion.div>
         </>

@@ -1,10 +1,13 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { HiAcademicCap, HiBadgeCheck, HiShieldCheck } from 'react-icons/hi'
-import { SiGooglecloud, SiPython, SiGit } from 'react-icons/si'
+import { SiGooglecloud, SiPython, SiGit, SiGithub } from 'react-icons/si'
+import { FaCode } from 'react-icons/fa'
+import { CrumpleReveal } from '../components/PaperCrumpleSection'
 
 const timelineData = [
   {
-    type: 'experience',
+    type: 'WORK EXPERIENCE',
     title: 'Penetration Tester — Intern',
     org: 'HackersDaddy Cyber Security Solutions · London, UK (Remote)',
     period: 'Jun 2026 — Jul 2026',
@@ -16,11 +19,9 @@ const timelineData = [
       'Selected through the competitive "Hashes Over Roses 3.0" cybersecurity event',
     ],
     icon: HiShieldCheck,
-    color: '#ef4444',
-    badge: 'WORK EXPERIENCE',
   },
   {
-    type: 'education',
+    type: 'EDUCATION',
     title: 'B.Tech — Computer Science & Engineering',
     org: 'Karunya Institute of Technology and Sciences · Coimbatore',
     period: '2025 — 2029',
@@ -30,164 +31,184 @@ const timelineData = [
       'Active in cybersecurity communities and competitive programming',
     ],
     icon: HiAcademicCap,
-    color: '#6366f1',
-    badge: 'EDUCATION',
   },
   {
-    type: 'cert',
+    type: 'CERTIFICATION',
     title: 'Google Cloud Digital Leader',
     org: 'Google Cloud · Credential ID: 5a0ef374',
-    period: 'May 2026',
+    period: 'May 2026 — May 2029',
     points: [
       'Certified in cloud computing concepts, Google Cloud products & services, and digital transformation strategies',
-      'Valid through May 2029',
     ],
     icon: SiGooglecloud,
-    color: '#4285F4',
-    badge: 'CERTIFICATION',
   },
   {
-    type: 'cert',
-    title: 'Python Programming — 6 Course Track',
-    org: 'DataCamp · 13+ hours completed',
+    type: 'CERTIFICATION',
+    title: 'Python & Git Engineering Tracks (13 Courses)',
+    org: 'DataCamp · 35+ hours completed',
     period: 'Jan 2026',
     points: [
-      'Introduction to Python, Intermediate Python for Developers, Data Types in Python',
-      'Python Toolbox, Python Programming Fundamentals',
-    ],
-    icon: SiPython,
-    color: '#3776AB',
-    badge: 'CERTIFICATION',
-  },
-  {
-    type: 'cert',
-    title: 'Git & GitHub — 7 Course Track',
-    org: 'DataCamp · 22+ hours completed',
-    period: 'Jan 2026',
-    points: [
-      'Introduction to Git, Intermediate Git, Advanced Git, Git Fundamentals',
-      'GitHub Foundations, Intro to GitHub Concepts, Intermediate GitHub Concepts',
-    ],
-    icon: SiGit,
-    color: '#F05032',
-    badge: 'CERTIFICATION',
-  },
-  {
-    type: 'cert',
-    title: 'MATLAB Onramp',
-    org: 'MathWorks · Self-Paced',
-    period: 'Jan 2026',
-    points: [
-      'Completed the official MATLAB fundamentals course with 100% score',
+      'Python Programming Track (6 courses) & Git/GitHub Mastery Track (7 courses)',
+      'MATLAB Onramp — MathWorks (100% score)',
     ],
     icon: HiBadgeCheck,
-    color: '#0076A8',
-    badge: 'CERTIFICATION',
   },
 ]
 
-// Timeline animation
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } }
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, x: -30, scale: 0.95 },
-  visible: { 
-    opacity: 1, x: 0, scale: 1,
-    transition: { type: 'spring', stiffness: 150, damping: 20 }
-  }
-}
+const certsData = [
+  { title: 'Cloud Digital Leader', issuer: 'Google Cloud', icon: SiGooglecloud, featured: true },
+  { title: 'JWPT Certification', issuer: 'HackersDaddy', icon: HiShieldCheck, featured: true },
+  { title: 'Python Programming Fundamentals', issuer: 'DataCamp', icon: SiPython, featured: true },
+  { title: 'Intro to Python for Developers', issuer: 'DataCamp', icon: SiPython },
+  { title: 'Intermediate Python for Developers', issuer: 'DataCamp', icon: SiPython },
+  { title: 'Data Types in Python', issuer: 'DataCamp', icon: SiPython },
+  { title: 'Python Toolbox', issuer: 'DataCamp', icon: SiPython },
+  { title: 'GitHub Foundations', issuer: 'DataCamp', icon: SiGithub, featured: true },
+  { title: 'Git Fundamentals', issuer: 'DataCamp', icon: SiGit },
+  { title: 'Introduction to Git', issuer: 'DataCamp', icon: SiGit },
+  { title: 'Intermediate Git', issuer: 'DataCamp', icon: SiGit },
+  { title: 'Advanced Git', issuer: 'DataCamp', icon: SiGit },
+  { title: 'Intro to GitHub Concepts', issuer: 'DataCamp', icon: SiGithub },
+  { title: 'Intermediate GitHub Concepts', issuer: 'DataCamp', icon: SiGithub },
+  { title: 'MATLAB Onramp', issuer: 'MathWorks', icon: FaCode, featured: true },
+]
 
 export default function Experience() {
+  const [tab, setTab] = useState('journey') // 'journey' | 'certs'
+
   return (
-    <div className="w-full h-full flex flex-col items-center relative p-4 md:p-8 overflow-hidden">
-
-      {/* Ambient glow */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen opacity-40 dark:opacity-20"></div>
-
-      <div 
-        className="max-w-5xl w-full relative z-10 flex flex-col h-full overflow-y-auto pt-14 md:pt-16 pb-4"
-        data-lenis-prevent="true"
-      >
-        <div className="mb-4 md:mb-8 flex-shrink-0">
-          <h2 className="font-display text-3xl sm:text-4xl md:text-7xl font-light text-[var(--text-primary)] uppercase tracking-tighter" id="experience">
-            Kavinprasanth's <span className="font-semibold text-gradient">Journey</span>
+    <section
+      id="experience"
+      className="py-20 md:py-32 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 border-b border-[var(--border)]"
+    >
+      {/* Header + Tab Switcher */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 md:mb-16">
+        <div>
+          <p className="section-index mb-3">04 / JOURNEY &amp; CREDENTIALS</p>
+          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold uppercase tracking-tight text-[var(--fg)] leading-[0.95]">
+            Experience &amp;
+            <br />
+            <span className="text-[var(--fg-muted)] font-medium">Credentials.</span>
           </h2>
-          <p className="text-[10px] md:text-sm text-[var(--text-secondary)] mt-2 font-light">
-            Kavinprasanth KM's professional experience, education & certifications
-          </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-3 md:left-6 top-0 bottom-0 w-[1px] bg-gradient-to-b from-cyan-500/50 via-indigo-500/30 to-[var(--glass-border)]"></div>
-
-          <motion.div 
-            className="flex flex-col gap-3 md:gap-5"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {timelineData.map((item, i) => {
-              const Icon = item.icon
-              const isExperience = item.type === 'experience'
-              return (
-                <motion.div
-                  key={i}
-                  variants={itemVariants}
-                  className="relative pl-10 md:pl-16 group"
-                >
-                  {/* Timeline dot */}
-                  <div
-                    className={`absolute left-1 md:left-4 top-3 md:top-4 w-4 h-4 md:w-5 md:h-5 rounded-full border-2 flex items-center justify-center bg-[var(--bg-primary)] z-10 group-hover:scale-125 transition-transform duration-300 ${isExperience ? 'ring-2 ring-offset-1 ring-offset-[var(--bg-primary)]' : ''}`}
-                    style={{ borderColor: item.color }}
-                  >
-                    <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full" style={{ backgroundColor: item.color }}></div>
-                  </div>
-
-                  {/* Content card */}
-                  <div className={`glass-card p-3 md:p-5 group-hover:shadow-lg transition-all duration-300 ${isExperience ? 'border-l-2' : ''}`} style={isExperience ? { borderLeftColor: item.color } : {}}>
-                    {/* Badge */}
-                    <div className="flex flex-wrap items-center gap-2 mb-1 md:mb-2">
-                      <span 
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[6px] md:text-[8px] font-bold uppercase tracking-[2px]"
-                        style={{ backgroundColor: item.color + '15', color: item.color }}
-                      >
-                        <Icon size={10} />
-                        {item.badge}
-                      </span>
-                      <span className="text-[8px] md:text-[10px] text-[var(--text-secondary)] font-medium">
-                        {item.period}
-                      </span>
-                    </div>
-
-                    {/* Title & Org */}
-                    <h3 className="text-[11px] sm:text-sm md:text-lg font-bold text-[var(--text-primary)] leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-[8px] md:text-xs text-[var(--text-secondary)] font-medium mb-1.5 md:mb-3">
-                      {item.org}
-                    </p>
-
-                    {/* Bullet points */}
-                    <ul className="flex flex-col gap-0.5 md:gap-1.5">
-                      {item.points.map((point, j) => (
-                        <li key={j} className="flex items-start gap-1.5 md:gap-2 text-[8px] md:text-sm text-[var(--text-secondary)] font-light leading-relaxed">
-                          <span className="mt-1 md:mt-1.5 w-1 h-1 md:w-1.5 md:h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: item.color, opacity: 0.6 }}></span>
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              )
-            })}
-          </motion.div>
+        <div className="flex items-center gap-1 p-1 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] w-fit">
+          {[
+            { id: 'journey', label: 'Timeline (04)' },
+            { id: 'certs', label: `Certifications (${certsData.length})` },
+          ].map((t) => {
+            const active = tab === t.id
+            return (
+              <button
+                key={t.id}
+                onClick={() => setTab(t.id)}
+                data-cursor-text={t.id}
+                className={`relative px-4 py-2 rounded-full font-mono text-[10px] md:text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                  active ? 'text-[var(--inv-fg)]' : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="journey-tab-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[var(--inv-bg)]"
+                  />
+                )}
+                <span className="relative z-10">{t.label}</span>
+              </button>
+            )
+          })}
         </div>
       </div>
-    </div>
+
+      {tab === 'journey' ? (
+        <CrumpleReveal>
+          <div className="border-t border-[var(--border)] divide-y divide-[var(--border)]">
+          {timelineData.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
+                className="py-8 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              >
+                <div className="lg:col-span-4 flex flex-col gap-2">
+                  <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--fg-muted)]">
+                    <Icon size={13} className="text-[var(--fg)]" />
+                    <span>{item.type}</span>
+                  </div>
+                  <p className="font-mono text-xs text-[var(--fg)]">{item.period}</p>
+                </div>
+
+                <div className="lg:col-span-8">
+                  <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[var(--fg)]">
+                    {item.title}
+                  </h3>
+                  <p className="font-mono text-xs text-[var(--fg-muted)] mt-1 mb-4">
+                    {item.org}
+                  </p>
+                  <ul className="space-y-2">
+                    {item.points.map((pt, j) => (
+                      <li
+                        key={j}
+                        className="flex items-start gap-3 text-sm text-[var(--fg-muted)] leading-relaxed"
+                      >
+                        <span className="mt-2 w-1 h-1 rounded-full bg-[var(--fg)] flex-shrink-0" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            )
+          })}
+          </div>
+        </CrumpleReveal>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+        >
+          {certsData.map((cert) => {
+            const Icon = cert.icon
+            return (
+              <div
+                key={cert.title}
+                data-cursor-text="verified"
+                className={`group rounded-2xl border p-5 flex items-start justify-between gap-4 transition-colors duration-300 ${
+                  cert.featured
+                    ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]'
+                    : 'border-[var(--border)] bg-[var(--bg-elevated)]'
+                } hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] hover:border-[var(--inv-bg)]`}
+              >
+                <div className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-xl border border-[var(--border)] group-hover:border-[var(--inv-fg)]/20 flex items-center justify-center flex-shrink-0">
+                    <Icon size={17} />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-sm font-bold leading-snug">
+                      {cert.title}
+                    </h3>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-muted)] group-hover:text-[var(--inv-fg)]/65 mt-1">
+                      {cert.issuer}
+                    </p>
+                  </div>
+                </div>
+                {cert.featured && (
+                  <span className="font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full border border-[var(--border)] group-hover:border-[var(--inv-fg)]/30">
+                    KEY
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </motion.div>
+      )}
+    </section>
   )
 }

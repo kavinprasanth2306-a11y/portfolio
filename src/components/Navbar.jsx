@@ -1,143 +1,221 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiMoon, HiSun } from 'react-icons/hi'
+import { HiOutlineTerminal } from 'react-icons/hi'
 
 const navLinks = [
-  { name: 'About', target: 1, href: '#about' },
-  { name: 'Skills', target: 2, href: '#skills' },
-  { name: 'Certs', target: 3, href: '#certifications' },
-  { name: 'Journey', target: 4, href: '#experience' },
-  { name: 'Work', target: 5, href: '#projects' },
-  { name: 'Contact', target: 6, href: '#contact' },
+  { num: '01', name: 'Story', href: '#about' },
+  { num: '02', name: 'Work', href: '#projects' },
+  { num: '03', name: 'Arsenal', href: '#skills' },
+  { num: '04', name: 'Journey', href: '#experience' },
+  { num: '05', name: 'Contact', href: '#contact' },
 ]
 
-export default function Navbar({ theme, toggleTheme, setActiveIndex, activeIndex = 0 }) {
+export default function Navbar({
+  theme,
+  toggleTheme,
+  cursorMode,
+  toggleCursorMode,
+  onOpenCmd,
+  onOpenTerminal,
+  activeSection,
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [timeStr, setTimeStr] = useState('')
 
-  const handleScrollTo = (e, targetIndex) => {
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const fmt = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date())
+        setTimeStr(fmt)
+      } catch {
+        setTimeStr('IST')
+      }
+    }
+    updateClock()
+    const id = setInterval(updateClock, 30000)
+    return () => clearInterval(id)
+  }, [])
+
+  const scrollTo = (e, href) => {
     e.preventDefault()
     setMenuOpen(false)
-    if (setActiveIndex !== undefined) {
-      setActiveIndex(targetIndex)
+    if (href === '#top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    const el = document.querySelector(href)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="nav-glass"
-      aria-label="Primary Navigation"
-    >
-      <div className="flex items-center justify-between">
-        {/* Logo */}
-        <a 
-          href="/" 
-          onClick={(e) => handleScrollTo(e, 0)} 
-          className="font-display font-bold text-lg md:text-xl text-current hover:opacity-80 transition-opacity"
-          aria-label="Kavinprasanth KM Portfolio Home"
-        >
-          <span className="text-gradient">KP</span>
-        </a>
+    <>
+      <motion.header
+        initial={{ y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl"
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-14 md:h-16 flex items-center justify-between gap-4">
+          {/* Brand + Live Location Clock */}
+          <div className="flex items-center gap-4 min-w-0">
+            <a
+              href="#top"
+              onClick={(e) => scrollTo(e, '#top')}
+              data-cursor-text="top!"
+              className="font-display font-extrabold text-sm md:text-base tracking-tight uppercase text-[var(--fg)] whitespace-nowrap"
+            >
+              KP<span className="text-[var(--fg-muted)] font-normal">.IN</span>
+            </a>
+            <span className="hidden lg:inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--fg-muted)] border-l border-[var(--border)] pl-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--fg)] animate-pulse" />
+              COIMBATORE · {timeStr || 'IST'}
+            </span>
+          </div>
 
-        {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-5 lg:gap-7">
-          {navLinks.map((link, i) => {
-            const isActive = activeIndex === link.target
-            return (
-              <motion.li
-                key={link.name}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 + i * 0.08 }}
-              >
+          {/* Desktop Center Navigation */}
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const id = link.href.replace('#', '')
+              const isActive = activeSection === id
+              return (
                 <a
+                  key={link.name}
                   href={link.href}
-                  onClick={(e) => handleScrollTo(e, link.target)}
-                  className={`text-xs lg:text-sm font-medium tracking-wide transition-colors duration-300 relative ${
-                    isActive 
-                      ? 'text-[var(--text-primary)]' 
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  onClick={(e) => scrollTo(e, link.href)}
+                  data-cursor-text={link.name.toLowerCase()}
+                  className={`relative px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${
+                    isActive
+                      ? 'text-[var(--inv-fg)]'
+                      : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
                   }`}
-                  aria-current={isActive ? 'page' : undefined}
                 >
-                  {link.name}
                   {isActive && (
-                    <motion.div
-                      layoutId="nav-underline"
-                      className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 to-indigo-400 rounded-full"
-                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[var(--inv-bg)] -z-10"
                     />
                   )}
-                </a>
-              </motion.li>
-            )
-          })}
-          <motion.li
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 + navLinks.length * 0.08 }}
-          >
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-[var(--glass-bg)] transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              aria-label="Toggle Theme"
-            >
-              {theme === 'dark' ? <HiSun size={20} /> : <HiMoon size={20} />}
-            </button>
-          </motion.li>
-        </ul>
-
-        {/* Mobile Nav */}
-        <div className="md:hidden flex items-center gap-3">
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-[var(--glass-bg)] transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            aria-label="Toggle Theme"
-          >
-            {theme === 'dark' ? <HiSun size={18} /> : <HiMoon size={18} />}
-          </button>
-          <button 
-            onClick={() => setMenuOpen(!menuOpen)} 
-            className="flex flex-col gap-1.5 p-2"
-            aria-label="Toggle Navigation Menu"
-            aria-expanded={menuOpen}
-          >
-            <span className={`w-5 h-[1.5px] bg-current transition-all ${menuOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
-            <span className={`w-5 h-[1.5px] bg-current transition-all ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`w-5 h-[1.5px] bg-current transition-all ${menuOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
-          </button>
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.ul
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="md:hidden flex flex-col gap-3 pt-3 pb-2 overflow-hidden"
-          >
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <a 
-                  href={link.href} 
-                  onClick={(e) => handleScrollTo(e, link.target)}
-                  className={`text-sm font-medium ${
-                    activeIndex === link.target 
-                      ? 'text-cyan-400' 
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                  aria-current={activeIndex === link.target ? 'page' : undefined}
-                >
+                  <span className="opacity-50 mr-1">{link.num}</span>
                   {link.name}
                 </a>
-              </li>
-            ))}
-          </motion.ul>
+              )
+            })}
+          </nav>
+
+          {/* Right Utility Controls */}
+          <div className="flex items-center gap-1.5 md:gap-2">
+            <button
+              onClick={toggleCursorMode}
+              data-cursor-text={cursorMode === 'funny' ? 'boring?' : 'fun mode!'}
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+              title="Toggle Funny / Minimal Cursor"
+              aria-label="Toggle cursor mode"
+            >
+              <span>{cursorMode === 'funny' ? '◔ FUN' : '· MIN'}</span>
+            </button>
+
+            <button
+              onClick={onOpenTerminal}
+              data-cursor-text="hack!"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+              title="Open Interactive Terminal"
+              aria-label="Open Terminal"
+            >
+              <HiOutlineTerminal size={13} />
+              <span className="hidden lg:inline">CLI</span>
+            </button>
+
+            <button
+              onClick={onOpenCmd}
+              data-cursor-text="⌘K"
+              className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+              aria-label="Open Command Palette"
+            >
+              <span>⌘K</span>
+            </button>
+
+            <button
+              onClick={toggleTheme}
+              data-cursor-text={theme === 'dark' ? 'lights on' : 'dark mode'}
+              className="px-3 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg)] transition-colors"
+              aria-label="Invert Theme"
+            >
+              {theme === 'dark' ? '◐ B/W' : '◑ W/B'}
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMenuOpen((o) => !o)}
+              className="md:hidden w-9 h-9 rounded-full border border-[var(--border)] flex flex-col items-center justify-center gap-1.5 text-[var(--fg)]"
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={menuOpen}
+            >
+              <span
+                className={`w-4 h-[1.5px] bg-current transition-transform duration-300 ${
+                  menuOpen ? 'rotate-45 translate-y-[4.5px]' : ''
+                }`}
+              />
+              <span
+                className={`w-4 h-[1.5px] bg-current transition-transform duration-300 ${
+                  menuOpen ? '-rotate-45 -translate-y-[4.5px]' : ''
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+      </motion.header>
+
+      {/* Mobile Fullscreen Editorial Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-40 pt-20 px-6 pb-8 bg-[var(--bg)] flex flex-col justify-between md:hidden"
+          >
+            <div className="flex flex-col divide-y divide-[var(--border)] border-y border-[var(--border)]">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => scrollTo(e, link.href)}
+                  className="py-5 flex items-baseline justify-between group"
+                >
+                  <span className="font-display text-3xl font-bold uppercase tracking-tight text-[var(--fg)]">
+                    {link.name}
+                  </span>
+                  <span className="font-mono text-xs text-[var(--fg-muted)]">{link.num}</span>
+                </a>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between pt-6 border-t border-[var(--border)]">
+              <button
+                onClick={() => {
+                  setMenuOpen(false)
+                  onOpenTerminal()
+                }}
+                className="font-mono text-xs uppercase tracking-widest px-4 py-2 rounded-full border border-[var(--border)] text-[var(--fg)]"
+              >
+                &gt;_ Open CLI
+              </button>
+              <span className="font-mono text-[10px] text-[var(--fg-muted)] uppercase tracking-widest">
+                Coimbatore · IN
+              </span>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </>
   )
 }

@@ -3,131 +3,100 @@
 @tailwind utilities;
 
 @layer base {
-  /* Disable Chrome's pull-to-refresh on mobile */
-  html, body {
-    overscroll-behavior: none;
-    -webkit-overflow-scrolling: auto;
-    touch-action: none;
-  }
-  html {
-    overflow: hidden;
-    height: 100%;
-  }
-
   :root {
-    --bg-primary: #f0f2f5;
-    --text-primary: #0a0a0b;
-    --text-secondary: #52525b;
-    --glass-bg: #ffffff;
-    --glass-border: #d4d4d8;
-    --glass-shadow: rgba(0, 0, 0, 0.05);
-    --accent-glow: rgba(56, 189, 248, 0.1);
-    --accent: #0e7490; /* Deeper teal for WCAG AA contrast on light bg */
-    --accent-soft: #0f766e;
+    --bg: #F4F4F0;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #EAEAE4;
+    --fg: #0A0A0A;
+    --fg-muted: #5A5A55;
+    --fg-faint: #9A9A92;
+    --border: rgba(10, 10, 10, 0.14);
+    --border-strong: rgba(10, 10, 10, 0.35);
+    --inv-bg: #0A0A0A;
+    --inv-fg: #F4F4F0;
   }
 
   .dark {
-    --bg-primary: #030305; /* Ultra deep space black */
-    --text-primary: #ffffff;
-    --text-secondary: #b0b0b8; /* Brightened from a1a1aa for better contrast */
-    --glass-bg: #0f0f14; /* Solid dark background */
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --glass-shadow: rgba(0, 0, 0, 0.6);
-    --accent-glow: rgba(129, 140, 248, 0.15); /* Indigo glow */
-    --accent: #22d3ee; /* Bright neon cyan for dark bg */
-    --accent-soft: #2dd4bf;
+    --bg: #070707;
+    --bg-elevated: #111111;
+    --bg-subtle: #161616;
+    --fg: #F5F5F3;
+    --fg-muted: #8E8E88;
+    --fg-faint: #52524E;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.32);
+    --inv-bg: #F5F5F3;
+    --inv-fg: #070707;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    @apply font-sans antialiased leading-relaxed transition-colors duration-700 overflow-hidden;
-    height: 100%;
+    background-color: var(--bg);
+    color: var(--fg);
+    @apply font-sans antialiased selection:bg-[var(--fg)] selection:text-[var(--bg)] overflow-x-hidden;
+    transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  
-  /* Rich, atmospheric gradient background */
-  body::before {
+
+  /* Subtle tactile paper/film grain — never flashy, pure craft */
+  body::after {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 90;
     pointer-events: none;
-    background-image: 
-      radial-gradient(circle at 0% 0%, var(--accent-glow) 0%, transparent 40%),
-      radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.08) 0%, transparent 40%);
-    @apply transition-colors duration-1000;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  
-  ::selection { @apply bg-cyan-500/30 text-current; }
 }
 
 @layer components {
-  .glass-panel {
-    background-color: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 32px 0 var(--glass-shadow);
+  .editorial-border {
+    border-color: var(--border);
   }
 
-  .glass-card {
-    @apply glass-panel rounded-3xl overflow-hidden relative;
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  
-  /* Adding a subtle inner glow on hover for premium feel */
-  .glass-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent 50%, rgba(255,255,255,0.02));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0.5;
-    transition: opacity 0.5s ease;
+  .editorial-card {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border);
+    transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .glass-card:hover {
-    box-shadow: 0 16px 48px 0 var(--glass-shadow), 0 0 20px 0 var(--accent-glow);
-    transform: translateY(-2px);
-  }
-  
-  .glass-card:hover::before {
-    opacity: 1;
+  .editorial-card:hover {
+    border-color: var(--border-strong);
   }
 
-  /* Text gradient utility */
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400;
-  }
-
-  /* Accent color that adapts for WCAG AA contrast — deep teal in light, neon cyan in dark */
-  .text-accent {
-    color: var(--accent);
-  }
-
-  /* Pop utility for headings on glass */
-  .text-shadow-glow {
-    text-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
-  }
-
-  .nav-glass {
-    @apply fixed top-2 left-2 right-2 z-50 px-4 py-2.5 rounded-xl md:top-4 md:left-4 md:right-4 md:px-6 md:py-3 md:rounded-2xl;
-    background-color: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 32px var(--glass-shadow);
-    backdrop-filter: blur(20px);
+  .section-index {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--fg-muted)];
   }
 }
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background-color: var(--text-secondary); @apply rounded-full opacity-20 transition-opacity duration-300; }
-::-webkit-scrollbar-thumb:hover { @apply opacity-50; }
+/* Custom minimal monochrome scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fg-faint);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg);
+}
 
-/* Re-enable touch scrolling inside scrollable containers */
-[data-lenis-prevent="true"] {
-  touch-action: pan-y;
+/* Hide default cursor when funny cursor is active on fine pointer devices */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
 }
