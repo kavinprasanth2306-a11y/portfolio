@@ -16,21 +16,10 @@ export default function Hero({ onViewResume }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-8 md:pb-12">
         {/* Left: Monumental Typography */}
         <div className="lg:col-span-8 min-w-0 flex flex-col">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="font-mono text-xs md:text-sm uppercase tracking-[0.2em] text-[var(--fg)] mb-4 flex items-center gap-2.5"
-          >
-            <span aria-hidden="true" className="text-[var(--fg-muted)]">→</span>
-            <span>Full-Stack &amp; Security Engineer</span>
-            <span className="hidden sm:inline text-[var(--fg-muted)]">· Applied AI &amp; Cloud</span>
-          </motion.p>
-
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.98] text-[clamp(1.35rem,5.2vw,4.15rem)] lg:text-[clamp(2.2rem,3.9vw,4.25rem)] text-[var(--fg)] select-none sm:whitespace-nowrap"
           >
             Kavinprasanth{' '}
@@ -38,6 +27,17 @@ export default function Hero({ onViewResume }) {
               KM
             </span>
           </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-3 md:mt-4 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] w-fit font-mono text-[11px] md:text-xs uppercase tracking-[0.18em] text-[var(--fg)]"
+          >
+            <span aria-hidden="true" className="text-[var(--fg-muted)]">→</span>
+            <span>Full-Stack &amp; Security Engineer</span>
+            <span className="hidden sm:inline text-[var(--fg-muted)]">· Applied AI &amp; Cloud</span>
+          </motion.div>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
