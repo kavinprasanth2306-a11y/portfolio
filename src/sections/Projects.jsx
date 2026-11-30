@@ -207,7 +207,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-20 md:py-32 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 border-b border-[var(--border)] relative"
+      className="py-14 md:py-20 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 border-b border-[var(--border)] relative"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 md:mb-16">

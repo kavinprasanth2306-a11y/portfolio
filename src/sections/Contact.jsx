@@ -71,7 +71,7 @@ export default function Contact() {
   }
 
   return (
-    <footer id="contact" className="pt-20 md:pt-32 pb-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+    <footer id="contact" className="pt-14 md:pt-20 pb-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 md:pb-24 border-b border-[var(--border)]">
         {/* Left: Editorial Statement + Direct Links */}
         <div className="lg:col-span-6 flex flex-col justify-between">

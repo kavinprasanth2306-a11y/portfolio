@@ -23,9 +23,9 @@ function App() {
   const [cursorMode, setCursorMode] = useState('funny')
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('portfolio-theme') || 'dark'
+      return localStorage.getItem('portfolio-theme') || 'light'
     } catch {
-      return 'dark'
+      return 'light'
     }
   })
 

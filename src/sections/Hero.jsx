@@ -10,10 +10,10 @@ export default function Hero({ onViewResume }) {
   return (
     <section
       id="top"
-      className="relative min-h-[100dvh] pt-24 pb-12 md:pt-28 md:pb-16 flex flex-col justify-between max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10"
+      className="relative pt-24 pb-8 md:pt-28 md:pb-12 flex flex-col max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10"
     >
       {/* Main Hero Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end my-auto py-8 md:py-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-8 md:pb-12">
         {/* Left: Monumental Typography */}
         <div className="lg:col-span-8 min-w-0 flex flex-col">
           <motion.p
