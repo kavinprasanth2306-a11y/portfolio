@@ -31,10 +31,10 @@ export default function Hero({ onViewResume }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.95] text-[clamp(1.6rem,4.1vw,4.3rem)] text-[var(--fg)] select-none whitespace-nowrap"
+            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.98] text-[clamp(1.35rem,5.2vw,4.15rem)] lg:text-[clamp(2.2rem,3.9vw,4.25rem)] text-[var(--fg)] select-none sm:whitespace-nowrap"
           >
             Kavinprasanth{' '}
-            <span className="inline-block font-mono text-sm sm:text-base md:text-xl align-top tracking-normal font-medium text-[var(--fg-muted)]">
+            <span className="inline-block font-mono text-xs sm:text-base md:text-xl align-top tracking-normal font-medium text-[var(--fg-muted)]">
               KM
             </span>
           </motion.h1>
@@ -104,7 +104,7 @@ export default function Hero({ onViewResume }) {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-4 flex flex-col"
+          className="lg:col-span-4 w-full max-w-sm mx-auto lg:max-w-none flex flex-col"
         >
           <div
             data-cursor-text="that's him"

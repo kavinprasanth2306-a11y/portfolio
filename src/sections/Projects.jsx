@@ -269,11 +269,22 @@ export default function Projects() {
                   </span>
                 </div>
 
-                <p className="text-sm text-[var(--fg-muted)] leading-relaxed pl-8 md:pl-10 max-w-xl">
+                <p className="text-sm text-[var(--fg-muted)] leading-relaxed pl-0 sm:pl-8 md:pl-10 max-w-xl">
                   {project.problem}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pl-8 md:pl-10 pt-1">
+                {project.mockup && (
+                  <div className="lg:hidden aspect-[16/9] rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--bg-subtle)] my-1">
+                    <img
+                      src={project.mockup}
+                      alt={`${project.title} preview`}
+                      className="w-full h-full object-cover grayscale contrast-110"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pl-0 sm:pl-8 md:pl-10 pt-1">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map((t) => (
                       <span

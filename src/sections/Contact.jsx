@@ -114,7 +114,7 @@ export default function Contact() {
               <button
                 onClick={openGmail}
                 data-cursor-text="slide in!"
-                className="px-5 py-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] font-mono text-xs tracking-wide transition-colors"
+                className="px-4 sm:px-5 py-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] font-mono text-[11px] sm:text-xs tracking-wide transition-colors break-all sm:break-normal"
               >
                 kavinprasanth2306@gmail.com
               </button>
