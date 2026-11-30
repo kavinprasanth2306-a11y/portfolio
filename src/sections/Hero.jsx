@@ -15,7 +15,7 @@ export default function Hero({ onViewResume }) {
       {/* Main Hero Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end my-auto py-8 md:py-12">
         {/* Left: Monumental Typography */}
-        <div className="lg:col-span-8 flex flex-col">
+        <div className="lg:col-span-8 min-w-0 flex flex-col">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -31,10 +31,10 @@ export default function Hero({ onViewResume }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.95] text-[clamp(2.2rem,6.4vw,6.4rem)] text-[var(--fg)] select-none whitespace-nowrap"
+            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.95] text-[clamp(1.6rem,4.1vw,4.3rem)] text-[var(--fg)] select-none whitespace-nowrap"
           >
             Kavinprasanth{' '}
-            <span className="inline-block font-mono text-base sm:text-xl md:text-2xl align-top tracking-normal font-medium text-[var(--fg-muted)]">
+            <span className="inline-block font-mono text-sm sm:text-base md:text-xl align-top tracking-normal font-medium text-[var(--fg-muted)]">
               KM
             </span>
           </motion.h1>
