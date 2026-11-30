@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiOutlineTerminal } from 'react-icons/hi'
+import { HiOutlineTerminal, HiOutlineDownload } from 'react-icons/hi'
 
 const navLinks = [
   { num: '01', name: 'Story', href: '#about' },
@@ -112,6 +112,18 @@ export default function Navbar({
 
           {/* Right Utility Controls */}
           <div className="flex items-center gap-1.5 md:gap-2">
+            <a
+              href="/resume.pdf"
+              download="Kavinprasanth_KM_Resume.pdf"
+              data-cursor-text="save pdf!"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--inv-bg)] text-[var(--inv-fg)] font-mono text-[10px] uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity"
+              title="Download Resume PDF"
+              aria-label="Download Resume PDF"
+            >
+              <HiOutlineDownload size={12} />
+              <span>Resume</span>
+            </a>
+
             <button
               onClick={toggleCursorMode}
               data-cursor-text={cursorMode === 'funny' ? 'boring?' : 'fun mode!'}
@@ -199,16 +211,25 @@ export default function Navbar({
               ))}
             </div>
 
-            <div className="flex items-center justify-between pt-6 border-t border-[var(--border)]">
-              <button
-                onClick={() => {
-                  setMenuOpen(false)
-                  onOpenTerminal()
-                }}
-                className="font-mono text-xs uppercase tracking-widest px-4 py-2 rounded-full border border-[var(--border)] text-[var(--fg)]"
-              >
-                &gt;_ Open CLI
-              </button>
+            <div className="flex items-center justify-between pt-6 border-t border-[var(--border)] gap-2">
+              <div className="flex items-center gap-2">
+                <a
+                  href="/resume.pdf"
+                  download="Kavinprasanth_KM_Resume.pdf"
+                  className="font-mono text-xs uppercase tracking-widest px-4 py-2 rounded-full bg-[var(--inv-bg)] text-[var(--inv-fg)] font-semibold"
+                >
+                  Resume ↓
+                </a>
+                <button
+                  onClick={() => {
+                    setMenuOpen(false)
+                    onOpenTerminal()
+                  }}
+                  className="font-mono text-xs uppercase tracking-widest px-4 py-2 rounded-full border border-[var(--border)] text-[var(--fg)]"
+                >
+                  &gt;_ CLI
+                </button>
+              </div>
               <span className="font-mono text-[10px] text-[var(--fg-muted)] uppercase tracking-widest">
                 Coimbatore · IN
               </span>

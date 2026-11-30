@@ -1,0 +1,6 @@
+Contact: mailto:kavinprasanth2306@gmail.com
+Canonical: https://kavinprasanth.in/.well-known/security.txt
+Preferred-Languages: en
+Expires: 2027-11-30T00:00:00.000Z
+Policy: https://kavinprasanth.in/#contact
+

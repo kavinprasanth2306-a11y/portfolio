@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiArrowUpRight, HiXMark, HiArrowLeft, HiArrowRight } from 'react-icons/hi2'
+import { HiArrowUpRight, HiXMark, HiArrowLeft, HiArrowRight, HiLink, HiCheck } from 'react-icons/hi2'
 import { FaGithub } from 'react-icons/fa'
-import { CrumpleReveal } from '../components/PaperCrumpleSection'
 
 const projectsData = [
   {
@@ -12,16 +11,17 @@ const projectsData = [
     category: 'Production E-Commerce',
     year: '2026',
     mockup: '/projects/wazabi.png',
+    metrics: ['6 Categories', 'HMAC-SHA256 Webhooks', 'JWT Stateless Auth', 'Live @ wazabi.in'],
     problem:
-      'Needed a production-grade e-commerce platform with real payment processing, user auth, and admin controls — not just a mock storefront.',
+      'Needed a production e-commerce platform with verified Razorpay payment processing, stateless JWT authentication, and custom admin analytics — not a mock storefront.',
     architecture:
-      'React + TypeScript frontend with Framer Motion animations, Express.js backend with JWT auth, SQLite database, and Razorpay payment gateway integration.',
+      'React + TypeScript SPA with Framer Motion UI, Express.js REST API, SQLite (WAL mode) persistence, and Razorpay server-side order + HMAC-SHA256 signature verification.',
     decisions:
-      'Chose SQLite over Postgres for zero-config deployment. Used JWT over sessions for stateless auth. Built a custom admin dashboard instead of using a CMS.',
+      'Selected SQLite with WAL mode for zero-config single-node deployment (with a clean schema ready for PostgreSQL migration under higher write concurrency) and stateless JWT auth over server sessions.',
     outcome:
-      'Live at wazabi.in — handles real INR transactions, 6 product categories, full cart-to-checkout flow, and admin analytics.',
+      'Live in production at wazabi.in — processes verified INR transactions across 6 product categories with full cart, wishlist, order tracking, and admin inventory controls.',
     link: 'https://wazabi.in',
-    tech: ['React', 'TypeScript', 'Express', 'Razorpay'],
+    tech: ['React', 'TypeScript', 'Express', 'SQLite', 'Razorpay'],
   },
   {
     id: 'dmpkart',
@@ -30,16 +30,17 @@ const projectsData = [
     category: 'Live E-Commerce Storefront',
     year: '2026',
     mockup: '/projects/dmpkart.jpg',
+    metrics: ['Live Storefront', 'Mobile-First Checkout', 'Structured SEO', 'D2C Apparel'],
     problem:
-      'Needed a fast, conversion-focused D2C storefront for maternity wear, pregnancy gowns, and women’s comfort apparel with effortless mobile browsing.',
+      'Needed a fast, conversion-focused D2C storefront for maternity wear, pregnancy gowns, and women’s comfort apparel with effortless mobile discovery.',
     architecture:
-      'Production Shopify storefront at dmpkart.com with custom theme styling, structured product collections, SEO metadata, and mobile-first checkout.',
+      'Production Shopify storefront at dmpkart.com with customized Liquid templates, structured product collections, OpenGraph/SEO metadata, and mobile-optimized checkout.',
     decisions:
-      'Optimized product imagery, collection filtering, and search-engine metadata for high-intent maternity & women’s wear discovery across India.',
+      'Optimized hero/product image payloads, streamlined collection navigation, and tuned meta tags for high-intent maternity & women’s wear search discovery.',
     outcome:
-      'Live in production at dmpkart.com — serving real customers with a clean catalog, cart, and end-to-end online ordering.',
+      'Live in production at dmpkart.com — serving real customers with structured catalog browsing, cart state, and end-to-end online ordering.',
     link: 'https://dmpkart.com',
-    tech: ['Shopify', 'E-Commerce', 'Liquid', 'SEO'],
+    tech: ['Shopify', 'Liquid', 'E-Commerce', 'SEO'],
   },
   {
     id: 'ctf-toolkit',
@@ -48,32 +49,34 @@ const projectsData = [
     category: 'Offensive Security CLI',
     year: '2026',
     mockup: null,
+    metrics: ['4-Stage Pipeline', 'Nmap + SQLMap', 'XSS / LFI Checks', 'Auto Markdown Report'],
     problem:
-      'CTF competitions require running 10+ tools manually. Needed an automation pipeline that chains recon -> exploitation -> crypto -> reporting in one CLI.',
+      'CTF competitions and initial VAPT recon require chaining 10+ CLI tools manually. Needed a unified pipeline from reconnaissance to structured reporting.',
     architecture:
-      'Modular Python CLI with separate modules for recon (Nmap, subdomain enum), web (SQLi, XSS, LFI), crypto (encodings, hashes), and auto-solve pipelines.',
+      'Modular Python CLI chaining 4 stages: Recon (Nmap port/service scan, subdomain enum), Web (SQLMap, XSS/LFI probes), Crypto (hash/encoding cracking), and Markdown report export.',
     decisions:
-      'Wrapped Nmap and SQLMap instead of reimplementing. Added auto_solve.bat/sh for one-click execution. Config-driven so tools can be swapped without code changes.',
+      'Wrapped battle-tested Nmap and SQLMap binaries behind a config-driven Python orchestrator with one-click auto_solve scripts instead of reimplementing scanners.',
     outcome:
-      'Complete CTF automation suite — port scan, directory bust, SQL inject, XSS detect, hash crack, and generate reports, all from a single command.',
+      'Automates end-to-end recon, web vulnerability probing, hash cracking, and audit report generation from a single command.',
     link: 'https://github.com/kavinprasanth2306-a11y',
-    tech: ['Python', 'Nmap', 'SQLMap', 'Cyber Sec'],
+    tech: ['Python', 'Nmap', 'SQLMap', 'Kali Linux', 'VAPT'],
   },
   {
     id: 'memsee',
     num: '04',
     title: 'MemSee',
-    category: 'CPU Architecture + AI',
+    category: 'CPU Architecture + Gemini AI',
     year: '2026',
     mockup: null,
+    metrics: ['6 Addressing Modes', 'Real-Time Datapath', 'Gemini AI Explainer', 'React + TS'],
     problem:
-      'Students struggle to understand CPU addressing modes from textbooks. Needed an interactive tool that visualizes data flow in real-time.',
+      'Computer architecture students struggle to trace effective address calculations and CPU register transfers from static textbook diagrams.',
     architecture:
-      'React 19 + TypeScript SPA with Tailwind CSS. Simulates IR, ALU, MAR, and Memory components. Integrated Google Gemini AI for contextual explanations.',
+      'React + TypeScript SPA with Tailwind CSS simulating IR, ALU, MAR, and Memory buses step-by-step, paired with Google Gemini AI for contextual explanations.',
     decisions:
-      'Used React 19 for concurrent rendering. Chose Gemini AI over OpenAI for free tier. Built custom SVG animations instead of Canvas for accessibility.',
+      'Built custom SVG datapath animations instead of Canvas for crisp scaling and accessibility, and integrated Gemini AI for step-level instruction breakdowns.',
     outcome:
-      'Interactive learning tool with real-time CPU simulation, AI-powered insights, and support for 6 addressing modes. Used in coursework.',
+      'Interactive CPU learning tool supporting 6 addressing modes with live register/memory visualization and AI-assisted explanations.',
     link: 'https://github.com/kavinprasanth2306-a11y',
     tech: ['React', 'TypeScript', 'Gemini AI', 'Vite'],
   },
@@ -91,51 +94,23 @@ function ProjectPreviewVisual({ project }) {
     )
   }
 
-  if (project.id === 'dmpkart') {
-    return (
-      <div className="w-full h-full bg-[#0a0a0a] text-[#f5f5f3] p-5 flex flex-col justify-between font-mono">
-        <div className="flex items-center justify-between text-[10px] opacity-60">
-          <span>HTTPS://DMPKART.COM</span>
-          <span>LIVE STORE</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2 my-auto py-3">
-          {['CATALOG', 'CART · 03', 'CHECKOUT'].map((item, i) => (
-            <div
-              key={item}
-              className={`rounded-lg border p-3 flex flex-col justify-between min-h-[72px] ${
-                i === 1 ? 'border-white/50 bg-white/10' : 'border-white/20 bg-white/5'
-              }`}
-            >
-              <span className="text-[9px] opacity-50">0{i + 1}</span>
-              <span className="text-[10px] font-semibold tracking-wider">{item}</span>
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-between text-[10px] border-t border-white/15 pt-2 opacity-70">
-          <span>DMPKART.COM</span>
-          <span>PRODUCTION ↗</span>
-        </div>
-      </div>
-    )
-  }
-
   if (project.id === 'ctf-toolkit') {
     return (
       <div className="w-full h-full bg-[#0a0a0a] text-[#f5f5f3] p-5 flex flex-col justify-between font-mono text-[10px]">
         <div className="flex items-center justify-between opacity-60">
           <span>CTF_AUTOSOLVE.PY</span>
-          <span>[ROOT]</span>
+          <span>[4-STAGE CLI]</span>
         </div>
         <div className="space-y-1.5 my-auto leading-relaxed">
           <p className="opacity-90">$ ctf-cli --target 10.10.14.2 --auto</p>
-          <p className="opacity-60">[+] NMAP: 22/ssh, 80/http, 443/https</p>
-          <p className="opacity-60">[+] SQLMAP: payload verified (boolean)</p>
-          <p className="opacity-60">[+] HASH: cracked in 0.42s</p>
-          <p className="text-white font-semibold">[✓] REPORT GENERATED: ./out/audit.md</p>
+          <p className="opacity-60">[+] STAGE 1 NMAP: 22/ssh, 80/http, 443/https</p>
+          <p className="opacity-60">[+] STAGE 2 SQLMAP: boolean-blind verified</p>
+          <p className="opacity-60">[+] STAGE 3 CRYPTO: hash cracked in 0.42s</p>
+          <p className="text-white font-semibold">[✓] STAGE 4 REPORT: ./out/audit.md</p>
         </div>
         <div className="border-t border-white/15 pt-2 flex justify-between opacity-60">
-          <span>RECON → EXPLOIT → REPORT</span>
-          <span>CLI v2</span>
+          <span>RECON → WEB → CRYPTO → REPORT</span>
+          <span>CLI</span>
         </div>
       </div>
     )
@@ -145,7 +120,7 @@ function ProjectPreviewVisual({ project }) {
     <div className="w-full h-full bg-[#0a0a0a] text-[#f5f5f3] p-5 flex flex-col justify-between font-mono text-[10px]">
       <div className="flex items-center justify-between opacity-60">
         <span>MEMSEE // CPU DATAPATH</span>
-        <span>6 MODES</span>
+        <span>6 ADDRESSING MODES</span>
       </div>
       <div className="grid grid-cols-3 gap-2 my-auto">
         {['IR [0x4A]', 'ALU [ADD]', 'MAR [0xFF]'].map((node) => (
@@ -159,7 +134,7 @@ function ProjectPreviewVisual({ project }) {
       </div>
       <div className="border-t border-white/15 pt-2 flex justify-between opacity-60">
         <span>GEMINI AI EXPLAINER</span>
-        <span>LIVE SIM</span>
+        <span>INTERACTIVE SIM</span>
       </div>
     </div>
   )
@@ -167,10 +142,47 @@ function ProjectPreviewVisual({ project }) {
 
 export default function Projects() {
   const [hoveredIdx, setHoveredIdx] = useState(null)
-  const [selectedIdx, setSelectedIdx] = useState(null)
+  const [selectedIdx, setSelectedIdx] = useState(() => {
+    if (typeof window === 'undefined') return null
+    const match = window.location.pathname.match(/^\/work\/([a-z0-9-]+)\/?$/i)
+    if (match) {
+      const idx = projectsData.findIndex((p) => p.id === match[1].toLowerCase())
+      return idx !== -1 ? idx : null
+    }
+    return null
+  })
+  const [copiedLink, setCopiedLink] = useState(false)
   const closeBtnRef = useRef(null)
 
   const selectedProject = selectedIdx !== null ? projectsData[selectedIdx] : null
+
+  // Sync URL with /work/:slug for shareable case-study routes
+  useEffect(() => {
+    if (selectedProject) {
+      const targetPath = `/work/${selectedProject.id}`
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ projectId: selectedProject.id }, '', targetPath)
+      }
+      document.title = `${selectedProject.title} — Case Study | Kavinprasanth KM`
+    } else if (window.location.pathname.startsWith('/work/')) {
+      window.history.pushState({}, '', '/#projects')
+      document.title = 'Kavinprasanth KM | Full-Stack & Security Engineer'
+    }
+  }, [selectedProject])
+
+  useEffect(() => {
+    const onPopState = () => {
+      const match = window.location.pathname.match(/^\/work\/([a-z0-9-]+)\/?$/i)
+      if (match) {
+        const idx = projectsData.findIndex((p) => p.id === match[1].toLowerCase())
+        setSelectedIdx(idx !== -1 ? idx : null)
+      } else {
+        setSelectedIdx(null)
+      }
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   useEffect(() => {
     if (selectedIdx === null) return
@@ -183,6 +195,14 @@ export default function Projects() {
     setTimeout(() => closeBtnRef.current?.focus(), 80)
     return () => window.removeEventListener('keydown', onKey)
   }, [selectedIdx])
+
+  const copyCaseStudyUrl = () => {
+    if (!selectedProject) return
+    const url = `${window.location.origin}/work/${selectedProject.id}`
+    navigator.clipboard?.writeText(url)
+    setCopiedLink(true)
+    setTimeout(() => setCopiedLink(false), 1800)
+  }
 
   return (
     <section
@@ -200,7 +220,7 @@ export default function Projects() {
           </h2>
         </div>
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--fg-muted)] max-w-xs">
-          Click any project to inspect architecture, engineering trade-offs, and outcomes.
+          Click any project to inspect architecture, verifiable metrics, and shareable /work/ route.
         </p>
       </div>
 
@@ -270,24 +290,23 @@ export default function Projects() {
 
         {/* Sticky Live Preview Stage (Desktop) */}
         <div className="hidden lg:block lg:col-span-5 sticky top-24">
-          <CrumpleReveal dir={-1}>
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 overflow-hidden">
-            <div className="aspect-[16/11] rounded-xl overflow-hidden border border-[var(--border)] relative bg-[var(--bg-subtle)]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={hoveredIdx !== null ? projectsData[hoveredIdx].id : projectsData[0].id}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-full h-full"
-                >
-                  <ProjectPreviewVisual
-                    project={hoveredIdx !== null ? projectsData[hoveredIdx] : projectsData[0]}
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 overflow-hidden">
+              <div className="aspect-[16/11] rounded-xl overflow-hidden border border-[var(--border)] relative bg-[var(--bg-subtle)]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={hoveredIdx !== null ? projectsData[hoveredIdx].id : projectsData[0].id}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full h-full"
+                  >
+                    <ProjectPreviewVisual
+                      project={hoveredIdx !== null ? projectsData[hoveredIdx] : projectsData[0]}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
             <div className="pt-3 px-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-muted)]">
               <span>
@@ -295,12 +314,11 @@ export default function Projects() {
               </span>
               <span>CLICK ROW FOR CASE STUDY</span>
             </div>
-            </div>
-          </CrumpleReveal>
+          </div>
         </div>
       </div>
 
-      {/* Case Study Modal */}
+      {/* Case Study Modal (/work/:slug) */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -321,12 +339,18 @@ export default function Projects() {
               {/* Modal Top Bar */}
               <div className="sticky top-0 z-20 flex items-center justify-between px-5 md:px-8 py-4 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md">
                 <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-[var(--fg-muted)]">
-                  <span>{selectedProject.num}</span>
-                  <span>/</span>
-                  <span className="text-[var(--fg)]">{selectedProject.title}</span>
+                  <span>/work/{selectedProject.id}</span>
                 </div>
 
                 <div className="flex items-center gap-2">
+                  <button
+                    onClick={copyCaseStudyUrl}
+                    className="px-3 h-8 rounded-full border border-[var(--border)] flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] transition-colors"
+                    aria-label="Copy shareable case study URL"
+                  >
+                    {copiedLink ? <HiCheck size={13} /> : <HiLink size={13} />}
+                    <span>{copiedLink ? 'Copied' : 'Share'}</span>
+                  </button>
                   <button
                     onClick={() =>
                       setSelectedIdx((i) => (i - 1 + projectsData.length) % projectsData.length)
@@ -387,6 +411,18 @@ export default function Projects() {
                       </>
                     )}
                   </a>
+                </div>
+
+                {/* Quantified Metrics Strip */}
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.metrics.map((m) => (
+                    <span
+                      key={m}
+                      className="px-3 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--fg)]"
+                    >
+                      {m}
+                    </span>
+                  ))}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

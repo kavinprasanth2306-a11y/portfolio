@@ -1,24 +1,8 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import { HiArrowDownRight, HiEye } from 'react-icons/hi2'
 
-const ROLES = [
-  'Full-Stack Software Engineer',
-  'Generative AI Specialist (PyTorch)',
-  'Certified Penetration Tester (JWPT)',
-]
-
 export default function Hero({ onViewResume }) {
-  const [roleIdx, setRoleIdx] = useState(0)
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setRoleIdx((i) => (i + 1) % ROLES.length)
-    }, 3200)
-    return () => clearInterval(id)
-  }, [])
-
   const scrollToWork = () => {
     document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })
   }
@@ -32,56 +16,49 @@ export default function Hero({ onViewResume }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end my-auto py-8 md:py-12">
         {/* Left: Monumental Typography */}
         <div className="lg:col-span-8 flex flex-col">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="h-7 md:h-8 mb-4 overflow-hidden flex items-center"
+            transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="font-mono text-xs md:text-sm uppercase tracking-[0.2em] text-[var(--fg)] mb-4 flex items-center gap-2.5"
           >
-            <span className="font-mono text-xs md:text-sm text-[var(--fg-muted)] mr-3">→</span>
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={roleIdx}
-                initial={{ y: 16, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -16, opacity: 0 }}
-                transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                className="font-mono text-xs md:text-sm uppercase tracking-[0.2em] text-[var(--fg)]"
-              >
-                {ROLES[roleIdx]}
-              </motion.span>
-            </AnimatePresence>
-          </motion.div>
+            <span aria-hidden="true" className="text-[var(--fg-muted)]">→</span>
+            <span>Full-Stack &amp; Security Engineer</span>
+            <span className="hidden sm:inline text-[var(--fg-muted)]">· Applied AI &amp; Cloud</span>
+          </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[13vw] sm:text-[10.5vw] lg:text-[7.2rem] xl:text-[8.6rem] text-[var(--fg)] select-none"
+            transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[12.5vw] sm:text-[10vw] lg:text-[7rem] xl:text-[8.4rem] text-[var(--fg)] select-none"
           >
-            Kavin
-            <br />
-            <span className="text-[var(--fg-muted)] font-semibold">prasanth</span>{' '}
-            <span className="inline-block font-mono text-lg sm:text-2xl md:text-3xl align-top tracking-normal font-medium text-[var(--fg-muted)] ml-1">
-              KM
+            <span className="sr-only">Kavinprasanth KM — Full-Stack and Security Engineer</span>
+            <span aria-hidden="true">
+              Kavin
+              <br />
+              <span className="text-[var(--fg-muted)] font-semibold">prasanth</span>{' '}
+              <span className="inline-block font-mono text-lg sm:text-2xl md:text-3xl align-top tracking-normal font-medium text-[var(--fg-muted)] ml-1">
+                KM
+              </span>
             </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 md:mt-8 max-w-xl text-sm sm:text-base md:text-lg text-[var(--fg-muted)] leading-relaxed font-normal"
           >
-            Building production web platforms, custom PyTorch generative models, and
-            offensive security tooling — engineered with precision from Coimbatore, India.
+            I build production web platforms with verified payment &amp; auth flows, alongside
+            automated VAPT &amp; CTF security tooling — backed by Google Cloud &amp; JWPT credentials.
           </motion.p>
 
           {/* CTA Row */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="mt-8 md:mt-10 flex flex-wrap items-center gap-3 md:gap-4"
           >
             <button
@@ -131,7 +108,7 @@ export default function Hero({ onViewResume }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.85, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-4 flex flex-col"
         >
           <div
@@ -141,7 +118,7 @@ export default function Hero({ onViewResume }) {
             <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl bg-[var(--bg-subtle)]">
               <img
                 src="/profile.png"
-                alt="Kavinprasanth KM — Full-Stack Developer and AI Specialist"
+                alt="Kavinprasanth KM — Full-Stack and Security Engineer"
                 width="480"
                 height="520"
                 className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.03] transition-all duration-700 ease-expo"
@@ -154,7 +131,7 @@ export default function Hero({ onViewResume }) {
             </div>
 
             <div className="pt-3 px-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-muted)]">
-              <span>B.Tech CSE · Karunya</span>
+              <span>B.Tech CSE ’29 · Karunya</span>
               <span>JWPT · GCP</span>
             </div>
           </div>
@@ -165,7 +142,7 @@ export default function Hero({ onViewResume }) {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.6, duration: 0.8 }}
+        transition={{ delay: 0.5, duration: 0.7 }}
         className="pt-4 border-t border-[var(--border)] flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--fg-muted)]"
       >
         <span>Scroll to explore</span>

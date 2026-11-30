@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion'
-import { CrumpleReveal } from '../components/PaperCrumpleSection'
 
 const METRICS = [
-  { value: '10+', label: 'Products Shipped', note: 'Web, Mobile & AI' },
-  { value: '19+', label: 'Core Technologies', note: 'Full-Stack & Sec' },
-  { value: '15', label: 'Certifications', note: 'Cloud, Python, Git' },
-  { value: '01', label: 'Google Cloud Leader', note: 'Valid thru 2029' },
+  { value: '02', label: 'Live Storefronts', note: 'Wazabi & DMPKart' },
+  { value: '04', label: 'Case Studies', note: 'Web, Sec & Arch' },
+  { value: '03', label: 'Core Credentials', note: 'GCP, JWPT, MATLAB' },
+  { value: '2029', label: 'B.Tech CSE', note: 'Karunya Institute' },
 ]
 
 export default function About() {
@@ -30,8 +29,13 @@ export default function About() {
       </div>
 
       {/* Editorial 12-Col Narrative */}
-      <CrumpleReveal>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-14 md:pb-20 border-b border-[var(--border)]">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-14 md:pb-20 border-b border-[var(--border)]"
+      >
         <div className="lg:col-span-5">
           <p className="font-display text-xl sm:text-2xl md:text-3xl font-semibold leading-snug text-[var(--fg)]">
             “I care about how software feels in real hands — fast storefronts, sharp interfaces, and systems built to survive real-world audits.”
@@ -51,12 +55,10 @@ export default function About() {
             tester from HackersDaddy.
           </p>
         </div>
-        </div>
-      </CrumpleReveal>
+      </motion.div>
 
       {/* Monochrome Metric Strip */}
-      <CrumpleReveal delay={0.08} dir={-1}>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--border)] border border-[var(--border)] mt-10 md:mt-14 rounded-2xl overflow-hidden">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--border)] border border-[var(--border)] mt-10 md:mt-14 rounded-2xl overflow-hidden">
         {METRICS.map((item, idx) => (
           <motion.div
             key={item.label}
@@ -81,8 +83,7 @@ export default function About() {
             </div>
           </motion.div>
         ))}
-        </div>
-      </CrumpleReveal>
+      </div>
     </section>
   )
 }

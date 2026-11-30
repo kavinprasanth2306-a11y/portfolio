@@ -3,7 +3,6 @@ import CustomCursor from './components/CustomCursor'
 import Navbar from './components/Navbar'
 import ProgressBar from './components/ProgressBar'
 import MarqueeStrip from './components/MarqueeStrip'
-import { PaperTearDivider } from './components/PaperCrumpleSection'
 import CommandPalette from './components/CommandPalette'
 import Terminal from './components/Terminal'
 import ResumeViewer from './components/ResumeViewer'
@@ -96,11 +95,8 @@ function App() {
         <Hero onViewResume={() => setResumeOpen(true)} />
         <MarqueeStrip />
         <About />
-        <PaperTearDivider label="01 // 02 · CREASE" />
         <Projects />
-        <PaperTearDivider label="02 // 03 · FOLD" />
         <Skills />
-        <PaperTearDivider label="03 // 04 · CRUMPLE" />
         <Experience />
         <MarqueeStrip reverse />
         <Contact />

@@ -83,9 +83,30 @@ export default function Contact() {
               <span className="text-[var(--fg-muted)] font-medium">something real.</span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-[var(--fg-muted)] max-w-md leading-relaxed">
-              Open to software engineering internships, AI research collaborations, and
+              Open to software engineering &amp; AppSec internships, full-stack product builds, and
               security assessments. Drop a note and I&apos;ll respond promptly.
             </p>
+
+            {/* Explicit Hiring Logistics */}
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-lg">
+              {[
+                { k: 'TARGET ROLE', v: 'SWE / AppSec Intern' },
+                { k: 'GRADUATION', v: 'B.Tech CSE · 2029' },
+                { k: 'AVAILABILITY', v: 'Remote / Relocation' },
+              ].map((item) => (
+                <div
+                  key={item.k}
+                  className="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]"
+                >
+                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--fg-muted)]">
+                    {item.k}
+                  </p>
+                  <p className="font-mono text-[11px] font-semibold text-[var(--fg)] mt-0.5">
+                    {item.v}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="mt-10 space-y-5">
