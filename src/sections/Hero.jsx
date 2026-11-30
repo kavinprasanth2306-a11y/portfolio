@@ -31,16 +31,11 @@ export default function Hero({ onViewResume }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[12.5vw] sm:text-[10vw] lg:text-[7rem] xl:text-[8.4rem] text-[var(--fg)] select-none"
+            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.95] text-[clamp(2.2rem,6.4vw,6.4rem)] text-[var(--fg)] select-none whitespace-nowrap"
           >
-            <span className="sr-only">Kavinprasanth KM — Full-Stack and Security Engineer</span>
-            <span aria-hidden="true">
-              Kavin
-              <br />
-              <span className="text-[var(--fg-muted)] font-semibold">prasanth</span>{' '}
-              <span className="inline-block font-mono text-lg sm:text-2xl md:text-3xl align-top tracking-normal font-medium text-[var(--fg-muted)] ml-1">
-                KM
-              </span>
+            Kavinprasanth{' '}
+            <span className="inline-block font-mono text-base sm:text-xl md:text-2xl align-top tracking-normal font-medium text-[var(--fg-muted)]">
+              KM
             </span>
           </motion.h1>
 
@@ -118,7 +113,7 @@ export default function Hero({ onViewResume }) {
             <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl bg-[var(--bg-subtle)]">
               <img
                 src="/profile.png"
-                alt="Kavinprasanth KM — Full-Stack and Security Engineer"
+                alt="Portrait of Kavinprasanth KM"
                 width="480"
                 height="520"
                 className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.03] transition-all duration-700 ease-expo"

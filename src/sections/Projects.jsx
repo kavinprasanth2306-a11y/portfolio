@@ -273,15 +273,36 @@ export default function Projects() {
                   {project.problem}
                 </p>
 
-                <div className="flex flex-wrap gap-2 pl-8 md:pl-10 pt-1">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-1 rounded-full border border-[var(--border)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)] group-hover:border-[var(--border-strong)] group-hover:text-[var(--fg)] transition-colors"
+                <div className="flex flex-wrap items-center justify-between gap-2 pl-8 md:pl-10 pt-1">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2.5 py-1 rounded-full border border-[var(--border)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)] group-hover:border-[var(--border-strong)] group-hover:text-[var(--fg)] transition-colors"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      data-cursor-text={project.link.includes('github') ? 'repo!' : 'live!'}
+                      className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--inv-bg)] text-[var(--inv-fg)] font-mono text-[10px] uppercase tracking-wider font-semibold hover:opacity-85 transition-opacity"
                     >
-                      {t}
-                    </span>
-                  ))}
+                      {project.link.includes('github') ? (
+                        <>
+                          <FaGithub size={11} /> GitHub ↗
+                        </>
+                      ) : (
+                        <>Live Demo ↗</>
+                      )}
+                    </a>
+                  </div>
                 </div>
               </motion.div>
             )

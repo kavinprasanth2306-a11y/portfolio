@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { FaHtml5, FaJs, FaPython, FaLinux, FaReact, FaNodeJs, FaGitAlt } from 'react-icons/fa'
 import {
   SiTypescript,
@@ -17,143 +15,103 @@ const skillGroups = [
     id: 'languages',
     label: 'Languages',
     skills: [
-      { name: 'Python', icon: FaPython, level: 'CLI & Sec' },
-      { name: 'TypeScript', icon: SiTypescript, level: 'Primary' },
-      { name: 'JavaScript', icon: FaJs, level: 'Primary' },
-      { name: 'C / C++', icon: HiCode, level: 'Systems' },
+      { name: 'Python', icon: FaPython, note: 'CLI & Sec' },
+      { name: 'TypeScript', icon: SiTypescript, note: 'Primary' },
+      { name: 'JavaScript', icon: FaJs, note: 'Primary' },
+      { name: 'C / C++', icon: HiCode, note: 'Systems' },
     ],
   },
   {
     id: 'frontend',
     label: 'Frontend & Storefronts',
     skills: [
-      { name: 'React', icon: FaReact, level: 'SPA / UI' },
-      { name: 'Vite', icon: SiVite, level: 'Build' },
-      { name: 'Tailwind CSS', icon: SiTailwindcss, level: 'Design' },
-      { name: 'Shopify / Liquid', icon: SiShopify, level: 'DMPKart' },
-      { name: 'HTML & CSS', icon: FaHtml5, level: 'Core' },
+      { name: 'React', icon: FaReact, note: 'SPA / UI' },
+      { name: 'Vite', icon: SiVite, note: 'Build' },
+      { name: 'Tailwind CSS', icon: SiTailwindcss, note: 'Design' },
+      { name: 'Shopify / Liquid', icon: SiShopify, note: 'DMPKart' },
+      { name: 'HTML & CSS', icon: FaHtml5, note: 'Core' },
     ],
   },
   {
     id: 'backend',
     label: 'Backend & Data',
     skills: [
-      { name: 'Node.js', icon: FaNodeJs, level: 'Runtime' },
-      { name: 'Express.js', icon: SiExpress, level: 'REST API' },
-      { name: 'SQLite', icon: SiSqlite, level: 'WAL DB' },
+      { name: 'Node.js', icon: FaNodeJs, note: 'Runtime' },
+      { name: 'Express.js', icon: SiExpress, note: 'REST API' },
+      { name: 'SQLite', icon: SiSqlite, note: 'WAL DB' },
     ],
   },
   {
     id: 'sec-cloud',
     label: 'Security & Cloud',
     skills: [
-      { name: 'Cyber Security', icon: HiShieldCheck, level: 'VAPT / JWPT' },
-      { name: 'Kali Linux', icon: FaLinux, level: 'Pentesting' },
-      { name: 'Google Cloud', icon: SiGooglecloud, level: 'Certified' },
-      { name: 'Git', icon: FaGitAlt, level: 'VCS' },
+      { name: 'Cyber Security', icon: HiShieldCheck, note: 'VAPT / JWPT' },
+      { name: 'Kali Linux', icon: FaLinux, note: 'Pentesting' },
+      { name: 'Google Cloud', icon: SiGooglecloud, note: 'Certified' },
+      { name: 'Git', icon: FaGitAlt, note: 'VCS' },
     ],
   },
 ]
 
-const totalCount = skillGroups.reduce((acc, g) => acc + g.skills.length, 0)
-
-const FILTERS = [
-  { id: 'all', label: `All (${totalCount})` },
-  { id: 'languages', label: 'Languages' },
-  { id: 'frontend', label: 'Frontend' },
-  { id: 'backend', label: 'Backend' },
-  { id: 'sec-cloud', label: 'Security & Cloud' },
-]
-
 export default function Skills() {
-  const [filter, setFilter] = useState('all')
-
-  const visibleSkills =
-    filter === 'all'
-      ? skillGroups.flatMap((g) => g.skills.map((s) => ({ ...s, group: g.label })))
-      : skillGroups
-          .filter((g) => g.id === filter)
-          .flatMap((g) => g.skills.map((s) => ({ ...s, group: g.label })))
-
   return (
     <section
       id="skills"
-      className="py-20 md:py-32 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 border-b border-[var(--border)]"
+      className="py-16 md:py-24 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 border-b border-[var(--border)]"
     >
-      {/* Header + Filter Pills */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-16">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 md:mb-12">
         <div>
-          <p className="section-index mb-3">03 / TECHNICAL ARSENAL</p>
-          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold uppercase tracking-tight text-[var(--fg)] leading-[0.95]">
-            Tools of
-            <br />
-            <span className="text-[var(--fg-muted)] font-medium">Execution.</span>
+          <p className="section-index mb-2">03 / TECHNICAL ARSENAL</p>
+          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[var(--fg)] leading-[0.95]">
+            Tools of <span className="text-[var(--fg-muted)] font-medium">Execution.</span>
           </h2>
         </div>
-
-        {/* Category Filter */}
-        <div className="flex flex-wrap gap-1.5 p-1 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] w-fit">
-          {FILTERS.map((f) => {
-            const active = filter === f.id
-            return (
-              <button
-                key={f.id}
-                onClick={() => setFilter(f.id)}
-                data-cursor-text="filter"
-                className={`relative px-3.5 py-1.5 rounded-full font-mono text-[10px] md:text-[11px] uppercase tracking-[0.14em] transition-colors ${
-                  active ? 'text-[var(--inv-fg)]' : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="skills-filter-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[var(--inv-bg)] -z-0"
-                  />
-                )}
-                <span className="relative z-10">{f.label}</span>
-              </button>
-            )
-          })}
-        </div>
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--fg-muted)]">
+          4 CATEGORIES · BACKED BY PRODUCTION WORK
+        </span>
       </div>
 
-      {/* Monochrome Matrix Grid */}
-      <motion.div
-        layout
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3"
-      >
-          {visibleSkills.map((skill) => {
-            const Icon = skill.icon
-            return (
-              <motion.div
-                layout
-                key={skill.name}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                data-cursor-text={skill.name.toLowerCase()}
-                className="group rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] hover:border-[var(--inv-bg)] p-5 flex flex-col justify-between min-h-[126px] transition-colors duration-300"
-              >
-                <div className="flex items-start justify-between">
-                  <Icon className="text-2xl md:text-3xl opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-300" />
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--fg-muted)] group-hover:text-[var(--inv-fg)]/60">
-                    {skill.level}
-                  </span>
-                </div>
+      {/* Compact 4-Column Category Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {skillGroups.map((group) => (
+          <div
+            key={group.id}
+            className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 flex flex-col gap-3"
+          >
+            <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border)]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--fg)]">
+                {group.label}
+              </span>
+              <span className="font-mono text-[10px] text-[var(--fg-muted)]">
+                0{group.skills.length}
+              </span>
+            </div>
 
-                <div className="mt-4">
-                  <p className="font-display text-sm md:text-base font-bold uppercase tracking-tight">
-                    {skill.name}
-                  </p>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--fg-muted)] group-hover:text-[var(--inv-fg)]/60 mt-0.5">
-                    {skill.group}
-                  </p>
-                </div>
-              </motion.div>
-            )
-          })}
-      </motion.div>
+            <div className="flex flex-col gap-1.5">
+              {group.skills.map((skill) => {
+                const Icon = skill.icon
+                return (
+                  <div
+                    key={skill.name}
+                    data-cursor-text={skill.name.toLowerCase()}
+                    className="group flex items-center justify-between px-3 py-2 rounded-xl border border-transparent hover:border-[var(--border)] hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] transition-colors duration-200"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Icon className="text-base opacity-80 group-hover:opacity-100 flex-shrink-0" />
+                      <span className="font-display text-xs md:text-sm font-semibold truncate">
+                        {skill.name}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--fg-muted)] group-hover:text-[var(--inv-fg)]/65 flex-shrink-0 ml-2">
+                      {skill.note}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

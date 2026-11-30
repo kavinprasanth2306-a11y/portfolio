@@ -109,7 +109,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="mt-10 space-y-5">
+          <div className="mt-10 space-y-5 relative">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={openGmail}
@@ -121,11 +121,17 @@ export default function Contact() {
               <button
                 onClick={copyEmail}
                 data-cursor-text={copied ? 'copied!' : 'copy'}
-                className="w-11 h-11 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--fg)] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] font-mono text-[11px] uppercase tracking-wider text-[var(--fg)] transition-colors"
                 aria-label="Copy email address"
               >
-                {copied ? <HiCheck size={16} /> : <HiClipboardCopy size={16} />}
+                {copied ? <HiCheck size={14} /> : <HiClipboardCopy size={14} />}
+                <span>{copied ? 'Copied!' : 'Copy Email'}</span>
               </button>
+              {copied && (
+                <span className="px-3 py-1.5 rounded-full bg-[var(--inv-bg)] text-[var(--inv-fg)] font-mono text-[10px] uppercase tracking-wider shadow-md">
+                  Copied to clipboard!
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-3">

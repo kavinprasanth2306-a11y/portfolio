@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiOutlineTerminal, HiOutlineDownload } from 'react-icons/hi'
+import { HiOutlineTerminal, HiOutlineDownload, HiOutlineAdjustments } from 'react-icons/hi'
 
 const navLinks = [
   { num: '01', name: 'Story', href: '#about' },
@@ -20,25 +20,17 @@ export default function Navbar({
   activeSection,
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [timeStr, setTimeStr] = useState('')
+  const [toolsOpen, setToolsOpen] = useState(false)
+  const toolsRef = useRef(null)
 
   useEffect(() => {
-    const updateClock = () => {
-      try {
-        const fmt = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        }).format(new Date())
-        setTimeStr(fmt)
-      } catch {
-        setTimeStr('IST')
+    const onOutside = (e) => {
+      if (toolsRef.current && !toolsRef.current.contains(e.target)) {
+        setToolsOpen(false)
       }
     }
-    updateClock()
-    const id = setInterval(updateClock, 30000)
-    return () => clearInterval(id)
+    document.addEventListener('mousedown', onOutside)
+    return () => document.removeEventListener('mousedown', onOutside)
   }, [])
 
   const scrollTo = (e, href) => {
@@ -48,10 +40,7 @@ export default function Navbar({
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    const el = document.querySelector(href)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
@@ -63,21 +52,15 @@ export default function Navbar({
         className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-14 md:h-16 flex items-center justify-between gap-4">
-          {/* Brand + Live Location Clock */}
-          <div className="flex items-center gap-4 min-w-0">
-            <a
-              href="#top"
-              onClick={(e) => scrollTo(e, '#top')}
-              data-cursor-text="top!"
-              className="font-display font-extrabold text-sm md:text-base tracking-tight uppercase text-[var(--fg)] whitespace-nowrap"
-            >
-              KP<span className="text-[var(--fg-muted)] font-normal">.IN</span>
-            </a>
-            <span className="hidden lg:inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--fg-muted)] border-l border-[var(--border)] pl-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--fg)] animate-pulse" />
-              COIMBATORE · {timeStr || 'IST'}
-            </span>
-          </div>
+          {/* Brand */}
+          <a
+            href="#top"
+            onClick={(e) => scrollTo(e, '#top')}
+            data-cursor-text="top!"
+            className="font-display font-extrabold text-sm md:text-base tracking-tight uppercase text-[var(--fg)] whitespace-nowrap"
+          >
+            KP<span className="text-[var(--fg-muted)] font-normal">.IN</span>
+          </a>
 
           {/* Desktop Center Navigation */}
           <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
@@ -110,13 +93,13 @@ export default function Navbar({
             })}
           </nav>
 
-          {/* Right Utility Controls */}
-          <div className="flex items-center gap-1.5 md:gap-2">
+          {/* Right Controls: Resume + Grouped Tools / ⌘K */}
+          <div className="flex items-center gap-2">
             <a
               href="/resume.pdf"
               download="Kavinprasanth_KM_Resume.pdf"
               data-cursor-text="save pdf!"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--inv-bg)] text-[var(--inv-fg)] font-mono text-[10px] uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--inv-bg)] text-[var(--inv-fg)] font-mono text-[10px] uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity"
               title="Download Resume PDF"
               aria-label="Download Resume PDF"
             >
@@ -124,44 +107,73 @@ export default function Navbar({
               <span>Resume</span>
             </a>
 
-            <button
-              onClick={toggleCursorMode}
-              data-cursor-text={cursorMode === 'funny' ? 'boring?' : 'fun mode!'}
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
-              title="Toggle Funny / Minimal Cursor"
-              aria-label="Toggle cursor mode"
-            >
-              <span>{cursorMode === 'funny' ? '◔ FUN' : '· MIN'}</span>
-            </button>
+            {/* Compact Tools / ⌘K Dropdown */}
+            <div ref={toolsRef} className="relative hidden sm:block">
+              <button
+                onClick={() => setToolsOpen((o) => !o)}
+                data-cursor-text="tools"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg)] transition-colors"
+                aria-expanded={toolsOpen}
+                aria-label="Open Tools Menu"
+              >
+                <HiOutlineAdjustments size={13} />
+                <span>Tools</span>
+                <span className="text-[var(--fg-muted)]">· ⌘K</span>
+              </button>
 
-            <button
-              onClick={onOpenTerminal}
-              data-cursor-text="hack!"
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
-              title="Open Interactive Terminal"
-              aria-label="Open Terminal"
-            >
-              <HiOutlineTerminal size={13} />
-              <span className="hidden lg:inline">CLI</span>
-            </button>
-
-            <button
-              onClick={onOpenCmd}
-              data-cursor-text="⌘K"
-              className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
-              aria-label="Open Command Palette"
-            >
-              <span>⌘K</span>
-            </button>
-
-            <button
-              onClick={toggleTheme}
-              data-cursor-text={theme === 'dark' ? 'lights on' : 'dark mode'}
-              className="px-3 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg)] transition-colors"
-              aria-label="Invert Theme"
-            >
-              {theme === 'dark' ? '◐ B/W' : '◑ W/B'}
-            </button>
+              <AnimatePresence>
+                {toolsOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-52 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)] shadow-2xl p-1.5 space-y-1 z-50"
+                  >
+                    <button
+                      onClick={() => {
+                        setToolsOpen(false)
+                        onOpenCmd()
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl font-mono text-[11px] text-[var(--fg)] hover:bg-[var(--bg-elevated)] transition-colors"
+                    >
+                      <span>Command Palette</span>
+                      <span className="text-[var(--fg-muted)]">⌘K</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setToolsOpen(false)
+                        onOpenTerminal()
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl font-mono text-[11px] text-[var(--fg)] hover:bg-[var(--bg-elevated)] transition-colors"
+                    >
+                      <span className="flex items-center gap-2">
+                        <HiOutlineTerminal size={13} /> Terminal CLI
+                      </span>
+                      <span className="text-[var(--fg-muted)]">&gt;_</span>
+                    </button>
+                    <button
+                      onClick={toggleTheme}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl font-mono text-[11px] text-[var(--fg)] hover:bg-[var(--bg-elevated)] transition-colors"
+                    >
+                      <span>Theme</span>
+                      <span className="text-[var(--fg-muted)]">
+                        {theme === 'dark' ? '◐ B/W' : '◑ W/B'}
+                      </span>
+                    </button>
+                    <button
+                      onClick={toggleCursorMode}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl font-mono text-[11px] text-[var(--fg)] hover:bg-[var(--bg-elevated)] transition-colors"
+                    >
+                      <span>Cursor</span>
+                      <span className="text-[var(--fg-muted)]">
+                        {cursorMode === 'funny' ? '◔ FUN' : '· MIN'}
+                      </span>
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             {/* Mobile Menu Button */}
             <button
@@ -228,6 +240,12 @@ export default function Navbar({
                   className="font-mono text-xs uppercase tracking-widest px-4 py-2 rounded-full border border-[var(--border)] text-[var(--fg)]"
                 >
                   &gt;_ CLI
+                </button>
+                <button
+                  onClick={toggleTheme}
+                  className="font-mono text-xs uppercase tracking-widest px-3 py-2 rounded-full border border-[var(--border)] text-[var(--fg)]"
+                >
+                  {theme === 'dark' ? '◐' : '◑'}
                 </button>
               </div>
               <span className="font-mono text-[10px] text-[var(--fg-muted)] uppercase tracking-widest">

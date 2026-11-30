@@ -98,7 +98,6 @@ function App() {
         <Projects />
         <Skills />
         <Experience />
-        <MarqueeStrip reverse />
         <Contact />
       </main>
 
