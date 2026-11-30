@@ -297,6 +297,9 @@ export default function Projects() {
                   </div>
 
                   <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-[10px] uppercase tracking-wider text-[var(--fg)] group-hover:border-[var(--fg)] transition-colors">
+                      View Details
+                    </span>
                     <a
                       href={project.link}
                       target="_blank"
@@ -310,7 +313,7 @@ export default function Projects() {
                           <FaGithub size={11} /> GitHub ↗
                         </>
                       ) : (
-                        <>Live Demo ↗</>
+                        <>Live Site ↗</>
                       )}
                     </a>
                   </div>
