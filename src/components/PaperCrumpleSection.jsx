@@ -8,10 +8,10 @@ const FLAT_CLIP =
   'polygon(0% 0%, 18% 0%, 34% 0%, 52% 0%, 69% 0%, 85% 0%, 100% 0%, 100% 25%, 100% 50%, 100% 76%, 100% 100%, 80% 100%, 62% 100%, 45% 100%, 26% 100%, 0% 100%, 0% 74%, 0% 49%, 0% 24%)'
 
 /**
- * Wraps content blocks/cards:
- * - Unfolds from a crumpled paper state on scroll
- * - Text & content physically warp along paper creases via SVG feDisplacementMap
- * - Moving the mouse irons out both the paper texture and the text smoothly
+ * Realistic 3D crumpled-paper card for Contact:
+ * - Physical 3D tilt + dynamic shadow following the cursor
+ * - Real-time specular light sheen across the paper creases
+ * - Smooth ironing-out of both paper texture & SVG-warped text on hover or input focus
  */
 export function CrumpleReveal({ children, delay = 0, dir = 1, className = '' }) {
   const rawId = useId().replace(/:/g, '')
@@ -19,24 +19,34 @@ export function CrumpleReveal({ children, delay = 0, dir = 1, className = '' }) 
   const cardRef = useRef(null)
   const dispRef = useRef(null)
   const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
 
+  const isIroned = hovered || focused
+
+  // Smooth mouse coordinates for ironing & specular light
   const mx = useMotionValue(-300)
   const my = useMotionValue(-300)
-  const sx = useSpring(mx, { stiffness: 260, damping: 28, mass: 0.35 })
-  const sy = useSpring(my, { stiffness: 260, damping: 28, mass: 0.35 })
+  const sx = useSpring(mx, { stiffness: 220, damping: 26, mass: 0.4 })
+  const sy = useSpring(my, { stiffness: 220, damping: 26, mass: 0.4 })
 
-  const ironMask = useMotionTemplate`radial-gradient(circle 180px at ${sx}px ${sy}px, transparent 0%, rgba(0,0,0,0.25) 48%, black 100%)`
-  const ironSheen = useMotionTemplate`radial-gradient(circle 160px at ${sx}px ${sy}px, rgba(255,255,255,0.24) 0%, transparent 72%)`
+  // Realistic 3D paper tilt driven by cursor position
+  const rawTiltX = useMotionValue(0)
+  const rawTiltY = useMotionValue(0)
+  const tiltX = useSpring(rawTiltX, { stiffness: 180, damping: 22 })
+  const tiltY = useSpring(rawTiltY, { stiffness: 180, damping: 22 })
 
-  // Smoothly animate SVG displacement scale: 4.5 (crumpled text) <-> 0 (ironed crisp text)
+  const ironMask = useMotionTemplate`radial-gradient(circle 220px at ${sx}px ${sy}px, transparent 0%, rgba(0,0,0,0.22) 45%, black 100%)`
+  const ironSheen = useMotionTemplate`radial-gradient(circle 240px at ${sx}px ${sy}px, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.06) 45%, transparent 75%)`
+
+  // Smoothly animate SVG text displacement: 4.5 (crumpled) <-> 0 (ironed flat)
   useEffect(() => {
     let rafId
-    const target = hovered ? 0 : 4.5
+    const target = isIroned ? 0 : 4.5
     let current = parseFloat(dispRef.current?.getAttribute('scale') || '4.5')
 
     const tick = () => {
-      current += (target - current) * 0.16
-      if (Math.abs(target - current) < 0.05) {
+      current += (target - current) * 0.14
+      if (Math.abs(target - current) < 0.04) {
         current = target
         dispRef.current?.setAttribute('scale', String(current))
         return
@@ -47,24 +57,37 @@ export function CrumpleReveal({ children, delay = 0, dir = 1, className = '' }) 
 
     rafId = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafId)
-  }, [hovered])
+  }, [isIroned])
 
   const handleMouseMove = (e) => {
     const rect = cardRef.current?.getBoundingClientRect()
     if (!rect) return
-    mx.set(e.clientX - rect.left)
-    my.set(e.clientY - rect.top)
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    mx.set(x)
+    my.set(y)
+
+    const nx = (x / rect.width - 0.5) * 2
+    const ny = (y / rect.height - 0.5) * 2
+    rawTiltX.set(-ny * 4.5)
+    rawTiltY.set(nx * 4.5)
+  }
+
+  const handleMouseLeave = () => {
+    setHovered(false)
+    rawTiltX.set(0)
+    rawTiltY.set(0)
   }
 
   return (
-    <div style={{ perspective: '1100px' }} className={className}>
+    <div style={{ perspective: '1200px' }} className={className}>
       {/* Per-card SVG paper-crumble displacement filter */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
           <filter id={filterId} x="-4%" y="-4%" width="108%" height="108%">
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.022 0.032"
+              baseFrequency="0.02 0.03"
               numOctaves="2"
               seed="7"
               result="noise"
@@ -84,40 +107,38 @@ export function CrumpleReveal({ children, delay = 0, dir = 1, className = '' }) 
       <motion.div
         ref={cardRef}
         onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        onMouseLeave={handleMouseLeave}
         onMouseMove={handleMouseMove}
-        initial={{
-          opacity: 0.2,
-          scale: 0.86,
-          rotateX: 20,
-          rotateZ: -2.8 * dir,
-          skewY: 2.2 * dir,
-          clipPath: CRUMPLED_CLIP,
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={() => setFocused(false)}
+        style={{
+          rotateX: tiltX,
+          rotateY: tiltY,
+          transformStyle: 'preserve-3d',
         }}
-        whileInView={{
-          opacity: 1,
-          scale: 1,
-          rotateX: 0,
-          rotateZ: 0,
-          skewY: 0,
-          clipPath: FLAT_CLIP,
+        animate={{
+          opacity: isIroned ? 1 : 0.94,
+          scale: isIroned ? 1 : 0.91,
+          rotateZ: isIroned ? 0 : -2.2 * dir,
+          skewY: isIroned ? 0 : 1.6 * dir,
+          clipPath: isIroned ? FLAT_CLIP : CRUMPLED_CLIP,
         }}
-        viewport={{ once: false, amount: 0.15 }}
         transition={{
-          duration: 0.75,
-          delay,
+          duration: 0.55,
+          delay: isIroned ? 0 : delay,
           ease: [0.16, 1, 0.3, 1],
         }}
-        className="relative will-change-transform rounded-2xl overflow-hidden group/paper"
+        className="relative will-change-transform rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.16)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
       >
-        {/* Real crumpled paper texture — ironed smooth wherever the mouse goes */}
+        {/* Real crumpled paper texture — ironed smooth under mouse & faded when typing */}
         <motion.div
           aria-hidden="true"
-          initial={{ opacity: 0.75, scale: 1.12, rotate: 2 * dir }}
-          whileInView={{ opacity: 0.42, scale: 1, rotate: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute inset-0 z-20 bg-cover bg-center mix-blend-multiply dark:invert dark:mix-blend-screen dark:opacity-25"
+          animate={{
+            opacity: focused ? 0.12 : hovered ? 0.36 : 0.48,
+            scale: isIroned ? 1 : 1.03,
+          }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none absolute inset-0 z-20 bg-cover bg-center mix-blend-multiply dark:invert dark:mix-blend-screen"
           style={{
             backgroundImage: "url('/crumpled-paper.jpg')",
             WebkitMaskImage: hovered ? ironMask : 'none',
@@ -125,59 +146,28 @@ export function CrumpleReveal({ children, delay = 0, dir = 1, className = '' }) 
           }}
         />
 
-        {/* Warm-iron light sheen following the mouse */}
+        {/* Realistic specular light sheen across paper creases */}
         {hovered && (
           <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+            className="pointer-events-none absolute inset-0 z-20"
             style={{ background: ironSheen }}
           />
         )}
 
-        {/* Content & text physically warped along paper creases until ironed by the mouse */}
+        {/* Content & text physically warped along creases until ironed */}
         <motion.div
           animate={{
-            scale: hovered ? 1 : 0.992,
-            skewX: hovered ? 0 : 0.35 * dir,
+            scale: isIroned ? 1 : 0.992,
+            skewX: isIroned ? 0 : 0.3 * dir,
           }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           style={{ filter: `url(#${filterId})` }}
           className="relative z-10 will-change-transform"
         >
           {children}
         </motion.div>
       </motion.div>
-    </div>
-  )
-}
-
-/**
- * Layered deckled torn-paper seam divider between sections.
- */
-export function PaperTearDivider({ label = 'FOLIO // 01' }) {
-  return (
-    <div
-      className="relative w-full h-14 md:h-20 overflow-hidden select-none pointer-events-none flex items-center justify-center"
-      aria-hidden="true"
-    >
-      <div
-        className="absolute inset-x-0 top-1/2 -translate-y-[42%] h-10 bg-[var(--fg)]/10"
-        style={{
-          clipPath:
-            'polygon(0% 35%, 6% 10%, 13% 45%, 21% 15%, 29% 55%, 37% 12%, 46% 48%, 54% 18%, 63% 52%, 71% 14%, 80% 46%, 88% 12%, 95% 44%, 100% 20%, 100% 82%, 93% 95%, 85% 65%, 77% 92%, 68% 60%, 59% 96%, 50% 66%, 41% 94%, 32% 62%, 23% 95%, 15% 64%, 7% 90%, 0% 72%)',
-        }}
-      />
-      <div
-        className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-10 bg-[var(--bg-subtle)] border-y border-[var(--border)] bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/crumpled-paper.jpg')",
-          clipPath:
-            'polygon(0% 35%, 6% 10%, 13% 45%, 21% 15%, 29% 55%, 37% 12%, 46% 48%, 54% 18%, 63% 52%, 71% 14%, 80% 46%, 88% 12%, 95% 44%, 100% 20%, 100% 82%, 93% 95%, 85% 65%, 77% 92%, 68% 60%, 59% 96%, 50% 66%, 41% 94%, 32% 62%, 23% 95%, 15% 64%, 7% 90%, 0% 72%)',
-        }}
-      />
-      <span className="relative z-10 px-3.5 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] font-mono text-[9px] uppercase tracking-[0.25em] text-[var(--fg-muted)] shadow-sm">
-        {label}
-      </span>
     </div>
   )
 }

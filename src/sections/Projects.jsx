@@ -323,29 +323,47 @@ export default function Projects() {
           })}
         </div>
 
-        {/* Sticky Live Preview Stage (Desktop) */}
+        {/* Sticky Live Preview Stage (Desktop — only shows hovered project) */}
         <div className="hidden lg:block lg:col-span-5 sticky top-24">
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 overflow-hidden">
-              <div className="aspect-[16/11] rounded-xl overflow-hidden border border-[var(--border)] relative bg-[var(--bg-subtle)]">
-                <AnimatePresence mode="wait">
+            <div className="aspect-[16/11] rounded-xl overflow-hidden border border-[var(--border)] relative bg-[var(--bg-subtle)]">
+              <AnimatePresence mode="wait">
+                {hoveredIdx !== null ? (
                   <motion.div
-                    key={hoveredIdx !== null ? projectsData[hoveredIdx].id : projectsData[0].id}
+                    key={projectsData[hoveredIdx].id}
                     initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full h-full"
                   >
-                    <ProjectPreviewVisual
-                      project={hoveredIdx !== null ? projectsData[hoveredIdx] : projectsData[0]}
-                    />
+                    <ProjectPreviewVisual project={projectsData[hoveredIdx]} />
                   </motion.div>
-                </AnimatePresence>
-              </div>
+                ) : (
+                  <motion.div
+                    key="idle-preview"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="w-full h-full flex flex-col items-center justify-center p-6 text-center gap-2"
+                  >
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--fg-muted)]">
+                      ← Hover any project
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-faint)]">
+                      Live preview appears here
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             <div className="pt-3 px-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-muted)]">
               <span>
-                PREVIEW · {(hoveredIdx !== null ? projectsData[hoveredIdx] : projectsData[0]).title}
+                {hoveredIdx !== null
+                  ? `PREVIEW · ${projectsData[hoveredIdx].title}`
+                  : 'PREVIEW · IDLE'}
               </span>
               <span>CLICK ROW FOR CASE STUDY</span>
             </div>
