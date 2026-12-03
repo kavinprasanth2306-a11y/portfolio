@@ -113,7 +113,7 @@ export default function Contact() {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={openGmail}
-                data-cursor-text="slide in!"
+                data-cursor-text="email"
                 className="px-4 sm:px-5 py-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] font-mono text-[11px] sm:text-xs tracking-wide transition-colors break-all sm:break-normal"
               >
                 kavinprasanth2306@gmail.com
@@ -223,7 +223,7 @@ export default function Contact() {
 
           <button
             type="submit"
-            data-cursor-text="send it!"
+            data-cursor-text="send"
             className="mt-1 w-full py-4 rounded-full bg-[var(--inv-bg)] text-[var(--inv-fg)] font-mono text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.99] transition-all"
           >
             Send Message <HiArrowUpRight size={15} />

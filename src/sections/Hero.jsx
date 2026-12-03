@@ -58,7 +58,7 @@ export default function Hero({ onViewResume }) {
           >
             <button
               onClick={scrollToWork}
-              data-cursor-text="let's go!"
+              data-cursor-text="explore"
               className="group inline-flex items-center gap-2.5 px-6 py-3.5 md:px-8 md:py-4 rounded-full bg-[var(--inv-bg)] text-[var(--inv-fg)] font-mono text-xs uppercase tracking-[0.16em] font-semibold hover:scale-[1.03] active:scale-[0.98] transition-transform duration-300"
             >
               Explore Work
@@ -67,7 +67,7 @@ export default function Hero({ onViewResume }) {
 
             <button
               onClick={onViewResume}
-              data-cursor-text="hire him?"
+              data-cursor-text="resume"
               className="inline-flex items-center gap-2 px-6 py-3.5 md:px-7 md:py-4 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--fg)] font-mono text-xs uppercase tracking-[0.16em] font-medium hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] transition-colors duration-300"
             >
               <HiEye size={15} />
@@ -80,7 +80,7 @@ export default function Hero({ onViewResume }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                data-cursor-text="code!"
+                data-cursor-text="github"
                 className="w-11 h-11 md:w-12 md:h-12 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--fg)] hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] hover:border-[var(--inv-bg)] transition-colors duration-300"
               >
                 <FaGithub size={17} />
@@ -90,7 +90,7 @@ export default function Hero({ onViewResume }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                data-cursor-text="connect"
+                data-cursor-text="linkedin"
                 className="w-11 h-11 md:w-12 md:h-12 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--fg)] hover:bg-[var(--inv-bg)] hover:text-[var(--inv-fg)] hover:border-[var(--inv-bg)] transition-colors duration-300"
               >
                 <FaLinkedinIn size={17} />
@@ -107,7 +107,7 @@ export default function Hero({ onViewResume }) {
           className="lg:col-span-4 w-full max-w-sm mx-auto lg:max-w-none flex flex-col"
         >
           <div
-            data-cursor-text="that's him"
+            data-cursor-text="profile"
             className="group relative rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 overflow-hidden"
           >
             <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl bg-[var(--bg-subtle)]">

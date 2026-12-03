@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
 
-const CLICK_WORDS = ['SQUISH!', 'FLAT!', 'OWIE!', 'BOOP!', 'BONK!', 'CRITICAL HIT!']
-const HOVER_QUIPS = ['DO IT!!', 'I DARE U', 'click pls', 'spicy 👀', 'free ram?', 'touch it']
-const ANGRY_QUIPS = ['STOP POKING!', '911?!', 'I QUIT!!', 'VIOLENCE >:[', 'BRO CHILL']
-const IDLE_GAGS = ['ded.', 'battery 1%', 'hire him pls', '*stares*', 'hello??', 'zzZ']
-const SCROLL_QUIPS = ['my knees!', 'WEEEE!!', 'crushed!!', 'too fast!']
-const HOLD_QUIPS = ['HEAVY!!', 'LET GO!', 'im stuck!!', 'halp >_<']
-const TYPE_QUIPS = ['*clack*', 'tap tap!', 'cookin...', 'typey typey', 'words!!']
-const WALL_QUIPS = ['BONK! wall', 'oof edge!', 'trapped!', 'ouch!']
-const SELECT_QUIPS = ['reading?', 'ctrl+c?', 'quote that!', 'hmm...']
-const RETURN_QUIPS = ['u came back!', 'missed u!', 'wb!! 👀']
-const IRON_QUIPS = ['ironing~', 'so crinkly!', 'smooooth']
+const CLICK_WORDS = ['click', 'select', 'open', 'tap']
+const HOVER_QUIPS = ['view', 'open ↗', 'explore', 'inspect']
+const ANGRY_QUIPS = ['slow down', 'easy!', 'steady']
+const IDLE_GAGS = ['ready', 'listening', 'hello']
+const SCROLL_QUIPS = ['scrolling', 'exploring']
+const HOLD_QUIPS = ['holding...', 'drag']
+const TYPE_QUIPS = ['typing...', 'composing...']
+const WALL_QUIPS = ['edge']
+const SELECT_QUIPS = ['selected', 'copy?']
+const RETURN_QUIPS = ['welcome back']
+const IRON_QUIPS = ['smooth']
 
 export default function CustomCursor({ mode = 'funny' }) {
   const [enabled, setEnabled] = useState(false)

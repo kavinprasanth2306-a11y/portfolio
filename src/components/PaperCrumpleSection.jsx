@@ -37,8 +37,8 @@ export function CrumpleReveal({ children, delay = 0, dir = 1, className = '' }) 
 
   useEffect(() => {
     let rafId
-    const target = isIroned ? 0 : 5.5
-    let current = parseFloat(dispRef.current?.getAttribute('scale') || '5.5')
+    const target = isIroned ? 0 : 2.2
+    let current = parseFloat(dispRef.current?.getAttribute('scale') || '2.2')
 
     const tick = () => {
       current += (target - current) * 0.14
@@ -112,10 +112,10 @@ export function CrumpleReveal({ children, delay = 0, dir = 1, className = '' }) 
           transformStyle: 'preserve-3d',
         }}
         animate={{
-          opacity: isIroned ? 1 : 0.92,
-          scale: isIroned ? 1 : 0.89,
-          rotateZ: isIroned ? 0 : -2.6 * dir,
-          skewY: isIroned ? 0 : 2 * dir,
+          opacity: isIroned ? 1 : 0.96,
+          scale: isIroned ? 1 : 0.96,
+          rotateZ: isIroned ? 0 : -1.1 * dir,
+          skewY: isIroned ? 0 : 0.8 * dir,
           clipPath: isIroned ? FLAT_CLIP : CRUMPLED_CLIP,
         }}
         transition={{

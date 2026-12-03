@@ -20,7 +20,7 @@ function App() {
   const [terminalOpen, setTerminalOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
-  const [cursorMode, setCursorMode] = useState('funny')
+  const [cursorMode, setCursorMode] = useState('minimal')
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem('portfolio-theme') || 'light'

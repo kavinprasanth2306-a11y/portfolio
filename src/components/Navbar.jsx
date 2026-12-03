@@ -167,7 +167,7 @@ export default function Navbar({
                     >
                       <span>Cursor</span>
                       <span className="text-[var(--fg-muted)]">
-                        {cursorMode === 'funny' ? '◔ FUN' : '· MIN'}
+                        {cursorMode === 'funny' ? '◔ Buddy' : '· Minimal'}
                       </span>
                     </button>
                   </motion.div>
